@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "picsum.photos" },
       { protocol: "https", hostname: "fastly.picsum.photos" },
       { protocol: "https", hostname: "i.pravatar.cc" },
+      // Sanity image CDN (blog cover images)
+      { protocol: "https", hostname: "cdn.sanity.io" },
     ],
   },
 };

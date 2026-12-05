@@ -65,7 +65,7 @@ const FAQS: FaqItem[] = [
           vendors, and one login for your entire team.
         </p>
         <p>
-          If you'd rather start small, the Booking Engine and Channel Manager
+          If you&apos;d rather start small, the Booking Engine and Channel Manager
           are a good first step. You can add the rest anytime, and our team can
           help you choose the right combination for your property.
         </p>
@@ -124,7 +124,7 @@ const FAQS: FaqItem[] = [
         </p>
         <p>
           No credit card is needed. When the trial ends, you can choose a plan
-          or walk away. There's no lock-in and no automatic charge.
+          or walk away. There&apos;s no lock-in and no automatic charge.
         </p>
       </>
     ),
