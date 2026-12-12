@@ -1,7 +1,15 @@
 "use client";
 
 import { Children, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 
 import { cn } from "@/lib/utils";
 
@@ -86,12 +94,32 @@ export function StickyStack({
   const { scrollYProgress } = useScroll({ target: ref, offset: [`start ${top}px`, "end end"] });
   const items = Children.toArray(children);
 
+  // Once the last card reaches its pinned spot, the stack starts scrolling away; the pinned
+  // header moves up by the same amount so it leaves with the cards instead of covering them.
+  const { scrollY } = useScroll();
+  const headerShift = useMotionValue(0);
+  const lastPin = top + (items.length - 1) * STACK_OFFSET;
+
+  function updateHeaderShift() {
+    const list = ref.current;
+    const last = list?.lastElementChild as HTMLElement | null | undefined;
+    if (!headerHeight || !list || !last) return headerShift.set(0);
+    // Where the last card would be without sticky: it's the list's final item, so its
+    // natural top is the list's bottom minus its own height
+    const lastNaturalTop = list.getBoundingClientRect().bottom - last.offsetHeight;
+    headerShift.set(Math.min(0, lastNaturalTop - lastPin));
+  }
+
+  useMotionValueEvent(scrollY, "change", updateHeaderShift);
+  // Also on mount and when the header starts/stops pinning (resize across the md breakpoint)
+  useEffect(updateHeaderShift);
+
   return (
     <>
       {header && (
-        <div ref={headerRef} className="z-10 md:sticky" style={{ top: HEADER_TOP }}>
+        <motion.div ref={headerRef} className="z-10 md:sticky" style={{ top: HEADER_TOP, y: headerShift }}>
           {header}
-        </div>
+        </motion.div>
       )}
       {/* Gap between items is the scroll distance before the next card slides over */}
       <ul ref={ref} className={cn("flex flex-col gap-[25vh]", className)}>
