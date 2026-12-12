@@ -10,7 +10,7 @@ const CAREERS_EMAIL = "careers@bookingjini.com";
 
 export function CareersPress() {
   return (
-    <section className="w-full">
+    <section id="careers" className="w-full scroll-mt-24">
       <div className="container grid grid-cols-1 gap-4 px-6 py-16 md:py-20">
         <Reveal className="rounded-3xl border border-black/5 bg-white p-8 md:p-10">
           <div className="flex items-center justify-between">

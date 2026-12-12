@@ -22,20 +22,19 @@ type Leader = { name: string; role: string; photo: string | StaticImageData };
 // Board of directors, shown right below the Founder section
 export const TOP_LEADERS: Leader[] = [
   { name: "Sibasish Mishra", role: "Founder & CEO", photo: sibasishMishra },
-  { name: "Swosti Mishra", role: "Director", photo: swostiMishra },
   { name: "Manoj Pandia", role: "Director of Technology", photo: manojPandia },
-  { name: "Himanshu Goel", role: "Board Member", photo: himanshuGoel },
-  // TODO: confirm Harish Sharma's title (design still shows a placeholder)
   { name: "Harish Sharma", role: "Board Member", photo: harishSharma },
+  { name: "Swosti Mishra", role: "Director", photo: swostiMishra },
+  { name: "Himanshu Goel", role: "Board Member", photo: himanshuGoel },
 ];
 
 // Key leadership, shown right below the Investors section
 export const LEADERS: Leader[] = [
   { name: "Gourab Nandy", role: "Sales Vice President", photo: gourabNandy },
   { name: "Anshul Chauhan", role: "Evangelist", photo: anshulChauhan },
+  { name: "Pallab Goswami", role: "Vice President", photo: pallabGoswami },
   { name: "Namrata Swain", role: "AVP - Operations", photo: namrataSwain },
   { name: "Manoj Pandia", role: "Chief Architect", photo: manojPandiaTeam },
-  { name: "Pallab Goswami", role: "Vice President", photo: pallabGoswami },
 ];
 
 // Same card grid for both lists; each usage passes its own heading text

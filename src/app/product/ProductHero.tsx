@@ -1,10 +1,10 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { FaRegSmile } from "react-icons/fa";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuVolume2, LuVolumeX } from "react-icons/lu";
 
 import { HERO_AVATARS, HERO_STATS, HERO_VIDEO } from "./data";
 
@@ -29,6 +29,23 @@ const CONTENT_DELAY = 1.1;
 
 export function ProductHero() {
   const initial = useReducedMotion() ? false : "hidden";
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  // React doesn't render the `muted` attribute on the server, so the voiceover could
+  // play on its own after client navigation. Force it silent until the visitor opts in.
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = true;
+  }, []);
+
+  function toggleSound() {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+    // Some browsers pause autoplay when sound is switched on; keep it playing
+    if (!video.muted) video.play().catch(() => undefined);
+  }
 
   return (
     <section className="relative w-full overflow-hidden">
@@ -45,7 +62,6 @@ export function ProductHero() {
           custom={0}
           className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-2 text-sm font-medium text-[#1E0D01] backdrop-blur-sm"
         >
-          {/* <FaRegSmile className="h-4 w-4 text-primary" /> */}
           The Bookingjini platform
         </motion.span>
 
@@ -117,10 +133,11 @@ export function ProductHero() {
           initial={initial === false ? false : { opacity: 0, y: 40, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.9, delay: CONTENT_DELAY + 0.35, ease: EASE }}
-          className="mt-10 w-full max-w-5xl rounded-3xl border border-white bg-white/70 p-2 shadow-[0_30px_80px_rgba(30,13,1,0.12)] md:p-3"
+          className="relative mt-10 w-full max-w-5xl rounded-3xl border border-white bg-white/70 p-2 shadow-[0_30px_80px_rgba(30,13,1,0.12)] md:p-3"
         >
           {/* muted + playsInline are required for autoplay on mobile browsers */}
           <video
+            ref={videoRef}
             src={HERO_VIDEO.src}
             poster={HERO_VIDEO.poster}
             aria-label={HERO_VIDEO.label}
@@ -131,6 +148,16 @@ export function ProductHero() {
             preload="auto"
             className="h-auto w-full rounded-2xl object-cover"
           />
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={!muted}
+            aria-label={muted ? "Turn sound on" : "Turn sound off"}
+            className="absolute right-5 bottom-5 flex items-center gap-2 rounded-full bg-[#1E0D01]/80 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-sm transition-colors duration-300 hover:bg-primary md:right-7 md:bottom-7"
+          >
+            {muted ? <LuVolumeX className="h-4 w-4" /> : <LuVolume2 className="h-4 w-4" />}
+            {muted ? "Sound off" : "Sound on"}
+          </button>
         </motion.div>
       </div>
     </section>

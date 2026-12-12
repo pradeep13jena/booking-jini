@@ -22,7 +22,13 @@ export const post = defineType({
       group: "content",
       description: "The web address: bookingjini.com/blog/<slug>. Don't change it after publishing.",
       options: { source: "title", maxLength: 96 },
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.required().custom((slug) =>
+          // These are blog routes: /blog/page/N, /blog/category/<slug>, /blog/search
+          ["page", "category", "search"].includes(slug?.current ?? "")
+            ? `“${slug?.current}” is reserved. Pick another slug.`
+            : true
+        ),
     }),
     defineField({
       name: "excerpt",

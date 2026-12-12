@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { LuSearch } from "react-icons/lu";
 
+import { BLOG_PATH, blogSearchHref } from "@/lib/content/format";
 import { HERO_LINKS } from "./data";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -31,12 +32,11 @@ export function ResourcesHero() {
   const router = useRouter();
   const [query, setQuery] = useState("");
 
-  // Search runs in the blog section (?q=…); it filters there and scrolls into view
+  // Search runs on /blog/search (Sanity full-text, paginated); an empty box opens the blog
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const q = query.trim();
-    router.push(q ? `/resources?q=${encodeURIComponent(q)}#blog` : "/resources#blog", { scroll: false });
-    document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" });
+    router.push(q ? blogSearchHref(q) : BLOG_PATH);
   }
 
   return (

@@ -2,9 +2,10 @@ import { StickyStack } from "@/components/reusable/StickyStack";
 import { SegmentCard, type Segment } from "./SegmentCard";
 
 // Segment cards that pin and stack while scrolling, same as the home RoleStack
-export function SegmentStack({ segments }: { segments: Segment[] }) {
+// `id` lets other pages link straight to this group (e.g. the footer)
+export function SegmentStack({ segments, id }: { segments: Segment[]; id?: string }) {
   return (
-    <section className="w-full">
+    <section id={id} className="w-full scroll-mt-24">
       <div className="container px-6 py-16 md:py-20">
         <StickyStack>
           {segments.map((segment, i) => (

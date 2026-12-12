@@ -95,7 +95,7 @@ export function Hero() {
             className="px-7 py-4 text-lg font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)]"
           />
           <Link
-            href="/pricing"
+            href="/pricing-page"
             className="rounded-full bg-white px-6 py-3.5 text-lg font-semibold text-[#1E0D01] transition-colors duration-300 hover:bg-white/70"
           >
             See what OTAs cost you

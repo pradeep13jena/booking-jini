@@ -203,3 +203,6 @@ export const NEWSLETTER = {
   subscriberCount: "[X,XXX]", // TODO: real subscriber count from the client
   points: ["New Revenue Management Series lessons", "India booking-channel reports", "No spam. Unsubscribe any time."],
 };
+
+// How many cards the blog teaser on /resources shows per category tab; the full list lives on /blog
+export const BLOG_TEASER_SIZE = 9;

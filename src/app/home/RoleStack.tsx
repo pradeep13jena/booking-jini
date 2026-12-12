@@ -82,13 +82,17 @@ export function RoleStack() {
   return (
     <section className="w-full">
       <div className="container px-6 py-16 md:py-20">
-        <SectionHeading
-          badge="For everyone at your hotel"
-          icon={<LuZap className="h-3.5 w-3.5 text-primary" />}
-          title="One platform. A clear win for each role."
-        />
-
-        <StickyStack className="mt-10 gap-[12vh] md:mt-14">
+        {/* Heading pins above the cards while they stack (desktop) */}
+        <StickyStack
+          className="mt-10 gap-[12vh] md:mt-14"
+          header={
+            <SectionHeading
+              badge="For everyone at your hotel"
+              icon={<LuZap className="h-3.5 w-3.5 text-primary" />}
+              title="One platform. A clear win for each role."
+            />
+          }
+        >
           {ROLES.map((role) => (
             <RoleCard key={role.role} role={role} />
           ))}

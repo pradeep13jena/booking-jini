@@ -12,6 +12,7 @@ import {
 
 import { Orangelogo } from "../../lib/image";
 import { SectionDivider } from "@/components/layout/SectionDivider";
+import { pillarHref } from "@/app/platform/pillars";
 
 const footerSections = [
   {
@@ -23,15 +24,16 @@ const footerSections = [
       },
       {
         label: "Customers",
-        href: "/customer",
+        href: "/customer-case-studies",
       },
       {
         label: "Resources",
         href: "/resources",
       },
       {
+        // No careers page yet: the careers card on About
         label: "Careers",
-        href: "/careers",
+        href: "/about#careers",
       },
       {
         label: "Contact",
@@ -44,19 +46,20 @@ const footerSections = [
     links: [
       {
         label: "Independent Hotels",
-        href: "/solutions/independent-hotels",
+        href: "/solutions-by-segment#hotels",
       },
       {
         label: "Hotel Groups",
-        href: "/solutions/hotel-groups",
+        href: "/solutions-by-segment#hotel-groups",
       },
       {
+        // Homestays and tourism boards share one section on the segment page
         label: "Homestays",
-        href: "/solutions/homestays",
+        href: "/solutions-by-segment#operators",
       },
       {
         label: "Tourism Boards",
-        href: "/solutions/tourism-boards",
+        href: "/solutions-by-segment#operators",
       },
     ],
   },
@@ -64,21 +67,23 @@ const footerSections = [
     title: "Platform",
     links: [
       {
+        // No dedicated page yet: opens the Sell direct pillar, which covers the Booking Engine
         label: "Booking Engine",
-        href: "/products/booking-engine",
+        href: pillarHref("sell-direct"),
       },
       {
         label: "Channel Manager",
-        href: "/products/channel-manager",
+        href: "/channel-manager",
       },
       {
         label: "PMS",
-        href: "/products/pms",
+        href: "/host-pms",
       },
     ],
   },
   {
     title: "Legal",
+    // TODO: /privacy and /terms pages don't exist yet; they need the client's legal copy
     links: [
       {
         label: "Privacy",
@@ -92,6 +97,7 @@ const footerSections = [
   },
 ];
 
+// TODO: real profile URLs from the client
 const socialLinks = [
   {
     label: "Facebook",

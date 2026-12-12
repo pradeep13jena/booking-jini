@@ -16,7 +16,7 @@ export function ArticleDetail({ post }: { post: PostDetail }) {
         <header className="container px-6 pt-14 pb-10 md:pt-20">
           <div className="mx-auto max-w-3xl">
             <Link
-              href="/resources#blog"
+              href="/blog"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E0D01]/60 transition-colors hover:text-primary"
             >
               <LuArrowLeft className="h-4 w-4" />

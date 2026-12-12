@@ -21,11 +21,14 @@ export default function SolutionsBySegmentPage() {
     <main className='w-full'>
       <SegmentHero />
       <SectionDivider />
-      <SegmentStack segments={HOTEL_SEGMENTS} />
+      <SegmentStack id='hotels' segments={HOTEL_SEGMENTS} />
       <SectionDivider />
-      <HotelGroups />
+      {/* Anchor for footer links */}
+      <div id='hotel-groups' className='scroll-mt-24'>
+        <HotelGroups />
+      </div>
       <SectionDivider />
-      <SegmentStack segments={OPERATOR_SEGMENTS} />
+      <SegmentStack id='operators' segments={OPERATOR_SEGMENTS} />
       <SectionDivider />
       <Platform cta={{ text: 'Explore the platform', href: '/products' }} />
       <SectionDivider />

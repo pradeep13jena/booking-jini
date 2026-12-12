@@ -1,4 +1,4 @@
-// Loads dummy blog content into the dataset set in studio/.env.
+// Loads dummy blog posts and customer stories into the dataset set in studio/.env.
 // Uses your `sanity login` session (--with-user-token), so no API token is needed.
 //
 //   npm run seed           create dummy docs that don't exist yet (safe to re-run; keeps Studio edits)
@@ -8,6 +8,7 @@
 import { getCliClient } from "sanity/cli";
 
 import { apiVersion } from "../env";
+import { DUMMY_CASE_STUDIES } from "../seed/dummy-case-studies";
 import { DUMMY_AUTHOR, DUMMY_CATEGORIES, DUMMY_POSTS, type BodyNode } from "../seed/dummy-content";
 
 const client = getCliClient({ apiVersion });
@@ -57,6 +58,14 @@ function buildDocuments(): SeedDocument[] {
       category: { _type: "reference", _ref: post.categoryId },
       author: { _type: "reference", _ref: DUMMY_AUTHOR._id },
       body: toPortableText(post.id, post.body),
+    })),
+    ...DUMMY_CASE_STUDIES.map(({ id, slug, stats, body, ...story }) => ({
+      _id: id,
+      _type: "caseStudy",
+      ...story,
+      slug: { _type: "slug", current: slug },
+      stats: stats.map((stat, i) => ({ _type: "stat", _key: `stat${i}`, ...stat })),
+      body: toPortableText(id, body),
     })),
   ];
 }
