@@ -30,11 +30,11 @@ export const TOP_LEADERS: Leader[] = [
 
 // Key leadership, shown right below the Investors section
 export const LEADERS: Leader[] = [
-  { name: "Gourab Nandy", role: "Sales Vice President", photo: gourabNandy },
-  { name: "Anshul Chauhan", role: "Evangelist", photo: anshulChauhan },
-  { name: "Pallab Goswami", role: "Vice President", photo: pallabGoswami },
-  { name: "Namrata Swain", role: "AVP - Operations", photo: namrataSwain },
+  { name: "Anshul Chauhan", role: "Vice President", photo: anshulChauhan },
+  { name: "Gourab Nandy", role: "Chief Revenue Officer", photo: gourabNandy },
   { name: "Manoj Pandia", role: "Chief Architect", photo: manojPandiaTeam },
+  { name: "Namrata Swain", role: "Chief Strategy Officer", photo: namrataSwain },
+  { name: "Pallab Goswami", role: "Vice President", photo: pallabGoswami },
 ];
 
 // Same card grid for both lists; each usage passes its own heading text

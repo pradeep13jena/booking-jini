@@ -140,11 +140,11 @@ export const CONTACT_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "How long does setup take?",
-    answer: "[Answer to be written]",
+    answer: "Most hotels go live within 1 day. Our onboarding team sets up your rooms, rates and channel connection and trains your staff, so you can start taking bookings quickly. Bigger properties and multi-property groups may take a little longer, depending on how many products and integrations they need.",
   },
   {
     question: "What support do I get?",
     answer:
-      "Every plan includes 24/7 human support on phone and email, plus free onboarding, data migration and staff training.",
+      "Every plan comes with guided onboarding, a dedicated account manager and training for your staff. Once you're live, you can reach our support team by phone or email whenever you need help.",
   },
 ];

@@ -51,14 +51,14 @@ export function HubDiagram() {
     <section className="w-full">
       <div className="container px-6 py-16 md:py-20">
         <SectionHeading
-          badge="Government partners"
+          badge="One connected platform"
           icon={<LuUsers className="h-3.5 w-3.5 text-primary" />}
-          title="Trusted by state tourism boards and government undertakings"
-          description="Tourism departments choose partners carefully. These bodies run bookings for their state properties on Bookingjini."
+          title="Stop stitching tools together. Run your hotel from one place."
+          description="Most hotels juggle five or more systems that don’t talk to each other. Bookingjini connects your booking engine, channel manager, PMS, POS and payments so data moves on its own."
         />
 
         {/* Desktop: hub-and-spoke diagram that scales as one piece */}
-        <Reveal className="relative mt-12 hidden aspect-[12/7] w-full lg:block">
+        <Reveal className="relative mt-12 hidden aspect-12/7 w-full lg:block">
           {/* Warm glow behind the hub */}
           <div
             aria-hidden

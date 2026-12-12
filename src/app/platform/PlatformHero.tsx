@@ -87,7 +87,7 @@ export function PlatformHero() {
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <ArrowPillLink href="/contact" text="Book a Demo" />
-          <OutlinePillLink href="/contact" text="Get Free Revenue Check" />
+          <OutlinePillLink href="https://irof.keyio.ai/" text="Get Free Revenue Check" newTab />
         </motion.div>
 
         <motion.div

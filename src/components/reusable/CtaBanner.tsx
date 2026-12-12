@@ -21,7 +21,11 @@ type CtaBannerProps = {
   font?: "sans" | "heading";
 };
 
-const DEFAULT_PRIMARY: CtaLink = { text: "Get My Free Revenue Check", href: "/contact" };
+const DEFAULT_PRIMARY: CtaLink = { text: "Get My Free Revenue Check", href: "https://irof.keyio.ai/" };
+
+// The primary button opens other sites (like the default revenue check) in a new tab;
+// on-site links (e.g. "#contact-form" on Contact) stay in the same tab. Secondary never opens a new tab.
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 // Customer logos stacked in the dark variant's proof card
 const PROOF_LOGOS = [
@@ -89,7 +93,12 @@ function OrangeCard({
         <p className="mt-4 max-w-xl font-heading text-sm font-medium text-white/95 md:text-base">{description}</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4 font-heading">
-          <AnimatedButton text={primary.text} href={primary.href} className="font-semibold" />
+          <AnimatedButton
+            text={primary.text}
+            href={primary.href}
+            newTab={isExternal(primary.href)}
+            className="font-semibold"
+          />
           {secondary && (
             <Link
               href={secondary.href}
@@ -131,6 +140,7 @@ function DarkCard({
             <AnimatedButton
               text={primary.text}
               href={primary.href}
+              newTab={isExternal(primary.href)}
               colorDirection="left"
               className="px-6 py-3 font-semibold shadow-[0_10px_30px_rgba(249,117,24,0.45)]"
             />

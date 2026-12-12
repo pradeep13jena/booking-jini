@@ -24,7 +24,7 @@ export default function ProductPage() {
     <main className='w-full'>
       <ProductHero />
       <SectionDivider />
-      <ExplorePlatform />
+      {/* <ExplorePlatform /> */}
       <SectionDivider />
       <HubDiagram />
       <SectionDivider />

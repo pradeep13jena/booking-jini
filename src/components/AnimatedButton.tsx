@@ -12,6 +12,8 @@ interface AnimatedButtonProps {
   href: string;
   colorDirection?: ColorDirection;
   className?: string;
+  // Opens in a new tab (for links to other sites)
+  newTab?: boolean;
 }
 
 // right: white → primary on hover; left: primary → white on hover
@@ -26,10 +28,13 @@ export function AnimatedButton({
   href,
   colorDirection = "right",
   className,
+  newTab = false,
 }: AnimatedButtonProps) {
   return (
     <Link
       href={href}
+      // noopener: the new tab can't control this page; noreferrer: don't leak our URL
+      {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
       className={cn(
         "group inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 active:scale-[0.98]",
         colorVariants[colorDirection],
@@ -48,6 +53,8 @@ export function AnimatedButton({
           </span>
         </span>
       </span>
+
+      {newTab && <span className="sr-only">(opens in a new tab)</span>}
 
       {/* Arrow — moves horizontally; sized in em to match the text */}
       <span className="relative h-[1em] w-[1em] overflow-hidden">

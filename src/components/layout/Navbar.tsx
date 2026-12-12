@@ -128,7 +128,8 @@ export function Navbar() {
           </Link>
           <AnimatedButton
             text="Get Free Revenue Check"
-            href="/contact"
+            href="https://irof.keyio.ai/"
+            newTab
             colorDirection="left"
             className="shadow-[0_10px_28px_rgba(249,115,22,0.3)]"
           />
