@@ -162,7 +162,8 @@ export function ProfitLeak() {
               </div>
               <AnimatedButton
                 text="Calculate yours"
-                href="/calculator"
+                href="https://irof.keyio.ai/"
+                newTab
                 colorDirection="left"
                 className="self-start px-5 py-3 font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)] sm:self-auto"
               />
