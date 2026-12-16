@@ -133,7 +133,7 @@ export function CaseStudies() {
 
               <AnimatedButton
                 text="Read how they did it"
-                href="/customer"
+                href="/customer-case-studies"
                 colorDirection="left"
                 className="relative mt-8 w-full justify-center py-3 font-semibold sm:w-auto sm:self-start sm:py-2.5 shadow-[0_10px_28px_rgba(249,115,22,0.35)]"
               />

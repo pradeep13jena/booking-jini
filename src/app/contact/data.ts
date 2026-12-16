@@ -9,16 +9,11 @@ export const TRUSTPILOT = { label: "Excellent", score: "4.8", reviews: "920" };
 
 /* ------------------------------ Contact info ------------------------------ */
 
-// Who receives what — the form payload is addressed from here
+// Public inboxes shown in the contact info cards
 export const CONTACT_RECIPIENTS = {
   sales: "hello@bookingjini.com",
   support: "support@bookingjini.com",
 } as const;
-
-export type Recipient = keyof typeof CONTACT_RECIPIENTS;
-
-// Messages from the contact form go to this inbox
-export const FORM_RECIPIENT: Recipient = "sales";
 
 // `href` makes a line clickable (tel: / mailto: / maps link)
 // TODO: phone numbers and address are the design's dummy values — replace with the real ones
@@ -48,13 +43,14 @@ export const CONTACT_INFO: { icon: IconType; title: string; lines: { label?: str
 
 /* -------------------------------- Form ------------------------------------ */
 
-export type ContactForm = { fullName: string; email: string; phone: string; message: string };
+// Field names match what /api/leads expects; it maps them onto the datamart webhook payload
+export type ContactForm = { fullName: string; email: string; phone: string; propertyName: string; propertyLocation: string };
 
 export const FORM_FIELDS: {
   name: keyof ContactForm;
   label: string;
   placeholder: string;
-  type: "text" | "email" | "tel" | "textarea";
+  type: "text" | "email" | "tel";
   required?: boolean;
   autoComplete?: string;
   // Spans both columns on desktop
@@ -62,8 +58,9 @@ export const FORM_FIELDS: {
 }[] = [
   { name: "fullName", label: "Full Name", placeholder: "Enter your name", type: "text", required: true, autoComplete: "name" },
   { name: "email", label: "Email", placeholder: "Enter your email", type: "email", required: true, autoComplete: "email" },
-  { name: "phone", label: "Phone number", placeholder: "Enter your number", type: "tel", autoComplete: "tel", wide: true },
-  { name: "message", label: "Message", placeholder: "Type your message here", type: "textarea", required: true, wide: true },
+  { name: "phone", label: "Phone number", placeholder: "Enter your number", type: "tel", required: true, autoComplete: "tel", wide: true },
+  { name: "propertyName", label: "Property name", placeholder: "Enter your property name", type: "text", required: true, autoComplete: "organization" },
+  { name: "propertyLocation", label: "Property location", placeholder: "City", type: "text", required: true, autoComplete: "address-level2" },
 ];
 
 /* ------------------------------ Testimonials ------------------------------ */

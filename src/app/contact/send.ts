@@ -1,28 +1,23 @@
-import { CONTACT_RECIPIENTS, FORM_RECIPIENT, type ContactForm, type Recipient } from "./data";
+import type { ContactForm } from "./data";
 
-// Everything needed to deliver one contact-form message
-export type ContactPayload = ContactForm & { to: string; subject: string };
+export type LeadSubmission = ContactForm & { recaptcha: string; website: string };
 
-export const buildPayload = (form: ContactForm, recipient: Recipient = FORM_RECIPIENT): ContactPayload => ({
-  ...form,
-  to: CONTACT_RECIPIENTS[recipient],
-  subject: `Website enquiry from ${form.fullName}`,
-});
+// Posts the lead to our own route (src/app/api/leads/route.ts), which forwards it to datamart.
+// Throws with a user-facing message when it fails.
+export async function sendLead(submission: LeadSubmission): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...submission, pageUrl: window.location.href }),
+    });
+  } catch {
+    throw new Error("Network error. Check your connection and try again.");
+  }
 
-// For now this opens the visitor's mail app pre-filled for the recipient.
-// To send server-side instead, POST `payload` to a route handler (e.g. /api/contact → AWS SES) here;
-// the form component doesn't need to change.
-export async function sendContactMessage(payload: ContactPayload): Promise<void> {
-  const body = [
-    `Name: ${payload.fullName}`,
-    `Email: ${payload.email}`,
-    payload.phone ? `Phone: ${payload.phone}` : null,
-    "",
-    payload.message,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
-
-  const href = `mailto:${payload.to}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = href;
+  if (!response.ok) {
+    const data = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(data?.error ?? "Something went wrong. Please try again.");
+  }
 }
