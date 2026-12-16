@@ -7,7 +7,7 @@ import {
   FaFacebookF,
   FaLinkedinIn,
   FaInstagram,
-  FaTelegramPlane,
+  FaYoutube,
 } from "react-icons/fa";
 
 import { Orangelogo } from "../../lib/image";
@@ -41,43 +41,46 @@ const footerSections = [
       },
     ],
   },
-  {
-    title: "Solutions",
-    links: [
-      {
-        label: "Independent Hotels",
-        href: "/solutions-by-segment#hotels",
-      },
-      {
-        label: "Hotel Groups",
-        href: "/solutions-by-segment#hotel-groups",
-      },
-      {
-        // Homestays and tourism boards share one section on the segment page
-        label: "Homestays",
-        href: "/solutions-by-segment#operators",
-      },
-      {
-        label: "Tourism Boards",
-        href: "/solutions-by-segment#operators",
-      },
-    ],
-  },
+  // {
+  //   title: "Solutions",
+  //   links: [
+  //     {
+  //       label: "Independent Hotels",
+  //       href: "/solutions-by-segment#hotels",
+  //     },
+  //     {
+  //       label: "Hotel Groups",
+  //       href: "/solutions-by-segment#hotel-groups",
+  //     },
+  //     {
+  //       label: "Homestays",
+  //       href: "/solutions-by-segment#operators",
+  //     },
+  //     {
+  //       label: "Tourism Boards",
+  //       href: "/solutions-by-segment#operators",
+  //     },
+  //   ],
+  // },
   {
     title: "Platform",
     links: [
       {
         // No dedicated page yet: opens the Sell direct pillar, which covers the Booking Engine
-        label: "Booking Engine",
-        href: pillarHref("sell-direct"),
+        label: "Sell Direct",
+        href: "/platform?pillar=sell-direct#pillars",
       },
       {
-        label: "Channel Manager",
-        href: "/channel-manager",
+        label: "Distribute",
+        href: "/platform?pillar=distribute#pillars",
       },
       {
-        label: "PMS",
-        href: "/host-pms",
+        label: "Manage",
+        href: "/platform?pillar=manage#pillars",
+      },
+      {
+        label: "Retain",
+        href: "/platform?pillar=retain#pillars",
       },
     ],
   },
@@ -86,12 +89,20 @@ const footerSections = [
     // TODO: /privacy and /terms pages don't exist yet; they need the client's legal copy
     links: [
       {
-        label: "Privacy",
-        href: "/privacy",
+        label: "Cancellation Policy",
+        href: "/cancellation-policy",
       },
       {
-        label: "Terms",
-        href: "/terms",
+        label: "Terms & Conditions",
+        href: "/terms-conditions",
+      },
+      {
+        label: "Privacy Policy",
+        href: "/privacy-policy",
+      },
+      {
+        label: "Refunds Policy",
+        href: "/refund-policy",
       },
     ],
   },
@@ -101,23 +112,23 @@ const footerSections = [
 const socialLinks = [
   {
     label: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/bookingjini",
     icon: FaFacebookF,
   },
   {
     label: "LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/company/bookingjini/",
     icon: FaLinkedinIn,
   },
   {
     label: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/bookingjini/",
     icon: FaInstagram,
   },
   {
-    label: "Telegram",
-    href: "#",
-    icon: FaTelegramPlane,
+    label: "Youtube",
+    href: "https://www.youtube.com/@bookingjini",
+    icon: FaYoutube,
   },
 ];
 
@@ -126,17 +137,12 @@ export function Footer() {
     <footer className="w-full">
       <SectionDivider />
       <div className="container mx-auto px-6 py-12 lg:px-8 lg:py-14">
-
         {/* Main Footer */}
         {/* Phone: brand row + 2-col links; tablet: brand row + 4 cols; desktop: original 5-col row */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-10 lg:grid-cols-[1.8fr_repeat(4,1fr)] lg:gap-16">
-
           {/* Brand */}
           <div className="col-span-2 max-w-sm py-4 md:col-span-4 lg:col-span-1">
-            <Link
-              href="/"
-              className="inline-flex items-center"
-            >
+            <Link href="/" className="inline-flex items-center">
               <Image
                 src={Orangelogo}
                 alt="Bookingjini"
@@ -159,6 +165,8 @@ export function Footer() {
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 text-muted-foreground hover:bg-primary hover:text-white"
                   >
                     <Icon className="h-4.5 w-4.5" />
