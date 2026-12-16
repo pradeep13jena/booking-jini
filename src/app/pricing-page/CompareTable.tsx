@@ -10,8 +10,11 @@ import { cn } from "@/lib/utils";
 import { AddonPill, CheckDot, DashDot } from "./Marks";
 import { COMPARE_COLUMNS, COMPARE_GROUPS, COMPARE_VISIBLE_GROUPS, type CompareGroup, type CompareValue } from "./data";
 
-// Feature column + one column per plan; the table scrolls sideways on small screens
-const GRID = "grid grid-cols-[minmax(200px,1.6fr)_repeat(4,minmax(112px,1fr))] gap-x-2";
+// Feature column + one column per plan; the table scrolls sideways on small screens (narrower columns below lg)
+const GRID =
+  "grid grid-cols-[minmax(132px,1.4fr)_repeat(4,minmax(92px,1fr))] gap-x-2 lg:grid-cols-[minmax(200px,1.6fr)_repeat(4,minmax(112px,1fr))]";
+// Feature names stay pinned while the plan columns scroll sideways on phones
+const STICKY = "sticky left-0 z-10 bg-white lg:static";
 const POPULAR = COMPARE_COLUMNS.findIndex((column) => column.popular);
 const HIGHLIGHT = "bg-[#FFF1E6]";
 
@@ -73,20 +76,20 @@ function Group({
   return (
     <div role="rowgroup" className="mt-2">
       <div role="row">
-        <div role="rowheader" aria-colspan={COMPARE_COLUMNS.length + 1}>
+        <div role="rowheader" aria-colspan={COMPARE_COLUMNS.length + 1} className="bg-white">
           <button
             type="button"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={onToggle}
-            className="flex w-full items-center gap-3 rounded-2xl bg-[#F7F3EF] px-4 py-3 text-left transition-colors duration-300 hover:bg-[#F2EAE2]"
+            className="sticky left-0 flex w-[calc(100vw-3.5rem)] items-center gap-2 rounded-2xl bg-[#F7F3EF] px-3 py-3 text-left transition-colors duration-300 hover:bg-[#F2EAE2] sm:w-full sm:gap-3 sm:px-4"
           >
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#1E0D01] text-sm font-semibold text-white">
               {Icon ? <Icon aria-hidden className="h-4 w-4" /> : String(index + 1).padStart(2, "0")}
             </span>
-            <span className="font-heading text-xl font-medium text-[#1E0D01] md:text-2xl">{group.name}</span>
-            <span className="text-sm text-[#1E0D01]/50">{group.rows.length} features</span>
-            <span className="ml-auto flex size-9 items-center justify-center rounded-full bg-white">
+            <span className="min-w-0 font-heading text-lg font-medium text-[#1E0D01] sm:text-xl md:text-2xl">{group.name}</span>
+            <span className="shrink-0 text-xs text-[#1E0D01]/50 sm:text-sm">{group.rows.length} features</span>
+            <span className="ml-auto flex size-9 shrink-0 items-center justify-center rounded-full bg-white">
               <LuChevronDown
                 aria-hidden
                 className={cn("h-4 w-4 text-[#1E0D01] transition-transform duration-300", open && "rotate-180")}
@@ -104,11 +107,11 @@ function Group({
             animate={{ height: "auto", opacity: 1 }}
             exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="overflow-hidden"
+            className="overflow-clip"
           >
             {group.rows.map((row) => (
               <div key={row.feature} role="row" className={GRID}>
-                <div role="rowheader" className="border-b border-black/5 px-4 py-4 text-sm text-[#1E0D01] md:text-base">
+                <div role="rowheader" className={cn(STICKY, "border-b border-black/5 px-3 py-4 text-sm text-[#1E0D01] sm:px-4 md:text-base")}>
                   {row.feature}
                 </div>
                 {row.values.map((value, col) => (
@@ -171,10 +174,10 @@ export function CompareTable() {
         </Reveal>
 
         <Reveal className="mt-8">
-          <div ref={tableRef} className="scroll-mt-28 overflow-x-auto rounded-4xl bg-white p-2 shadow-[0_4px_24px_rgba(30,13,1,0.05)]">
-            <div role="table" aria-label="Compare plan features" className="min-w-190">
+          <div ref={tableRef} className="scroll-mt-28 overflow-x-auto overscroll-x-contain rounded-3xl bg-white p-2 sm:rounded-4xl shadow-[0_4px_24px_rgba(30,13,1,0.05)]">
+            <div role="table" aria-label="Compare plan features" className="min-w-[520px] lg:min-w-190">
               <div role="row" className={GRID}>
-                <div role="columnheader" className="flex items-end px-4 pb-4 text-sm text-[#1E0D01]/50">
+                <div role="columnheader" className={cn(STICKY, "flex items-end px-3 pb-4 text-sm text-[#1E0D01]/50 sm:px-4")}>
                   Features
                 </div>
                 {COMPARE_COLUMNS.map((column, col) => (
@@ -186,7 +189,7 @@ export function CompareTable() {
                       col === POPULAR && cn(HIGHLIGHT, "rounded-t-2xl border-t-2 border-primary")
                     )}
                   >
-                    <span className="font-heading text-lg font-medium text-[#1E0D01] md:text-xl">{column.name}</span>
+                    <span className="font-heading text-base font-medium text-[#1E0D01] sm:text-lg md:text-xl">{column.name}</span>
                     {column.popular ? (
                       <span className="mt-1 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-white">
                         {column.caption}
@@ -206,7 +209,7 @@ export function CompareTable() {
                     animate={{ height: "auto", opacity: 1 }}
                     exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
                     transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="overflow-hidden"
+                    className="overflow-clip"
                   >
                     <Group group={group} index={i} open={!closed.has(i)} onToggle={() => toggleGroup(i)} />
                   </motion.div>

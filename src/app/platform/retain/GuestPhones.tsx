@@ -104,9 +104,9 @@ const SCREENS = [ChatScreen, CheckInScreen, OfferScreen];
 export function GuestPhones() {
   return (
     <>
-      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6">
+      <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {SCREENS.map((Screen, i) => (
-          <Reveal key={GUEST_PHONES.captions[i].title} index={i}>
+          <Reveal key={GUEST_PHONES.captions[i].title} index={i} className="sm:last:col-span-2 lg:last:col-span-1">
             <Phone {...GUEST_PHONES.captions[i]}>
               <Screen />
             </Phone>

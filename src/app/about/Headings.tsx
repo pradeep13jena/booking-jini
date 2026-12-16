@@ -37,7 +37,7 @@ export function SplitHeading({
     <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <Pill icon={icon}>{badge}</Pill>
-        <h2 className="mt-4 max-w-md font-heading text-3xl leading-tight font-medium tracking-tight text-[#1E0D01] md:text-5xl">
+        <h2 className="mt-4 max-w-md font-heading text-3xl leading-tight font-medium tracking-tight text-[#1E0D01] md:text-4xl lg:text-5xl">
           {title}
         </h2>
       </div>

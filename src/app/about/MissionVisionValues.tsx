@@ -44,16 +44,16 @@ function CardLabel({ icon, label, tone }: { icon: ReactNode; label: string; tone
 export function MissionVisionValues() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="What drives us"
           title="Our mission, vision and values"
           description="The ideas on our office wall, and behind every product we build for hotels."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-2">
           {/* Mission */}
-          <Reveal className="relative flex flex-col overflow-hidden rounded-3xl bg-linear-to-br from-[#FF8A2A] to-[#E0560B] p-6 text-white md:p-8">
+          <Reveal className="relative flex flex-col overflow-hidden rounded-3xl bg-linear-to-br from-[#FF8A2A] to-[#E0560B] p-5 text-white sm:p-6 md:p-8">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(255,255,255,0.3),transparent_45%)]"
@@ -61,7 +61,7 @@ export function MissionVisionValues() {
             <div className="relative">
               <CardLabel icon={<LuTarget className="h-4 w-4" />} label="Mission" tone="light" />
             </div>
-            <h3 className="relative mt-8 font-heading text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl">
+            <h3 className="relative mt-6 font-heading text-2xl leading-[1.1] font-semibold tracking-tight sm:mt-8 sm:text-3xl lg:text-4xl">
               We make travel faster, cheaper and better with our innovative technology.
             </h3>
             <div className="relative mt-auto pt-10">
@@ -75,7 +75,7 @@ export function MissionVisionValues() {
           {/* Vision */}
           <Reveal
             index={1}
-            className="relative overflow-hidden rounded-3xl border border-black/5 bg-[#F7F5F3] p-6 md:p-8"
+            className="relative overflow-hidden rounded-3xl border border-black/5 bg-[#F7F5F3] p-5 sm:p-6 md:p-8"
           >
             <div
               aria-hidden
@@ -87,7 +87,7 @@ export function MissionVisionValues() {
                 {VISION.map((line, i) => (
                   <li
                     key={i}
-                    className="flex gap-6 border-b border-black/10 py-4 text-sm leading-relaxed text-[#1E0D01]/60 last:border-b-0 [&_strong]:font-semibold [&_strong]:text-[#1E0D01]"
+                    className="flex gap-4 border-b sm:gap-6 border-black/10 py-4 text-sm leading-relaxed text-[#1E0D01]/60 last:border-b-0 [&_strong]:font-semibold [&_strong]:text-[#1E0D01]"
                   >
                     <span className="shrink-0 font-mono text-xs font-semibold text-primary">{pad(i + 1)}</span>
                     <p>{line}</p>
@@ -99,7 +99,7 @@ export function MissionVisionValues() {
         </div>
 
         {/* Values */}
-        <Reveal className="mt-4 rounded-3xl border border-black/5 bg-white p-6 md:p-8">
+        <Reveal className="mt-4 rounded-3xl border border-black/5 bg-white p-5 sm:p-6 md:p-8">
           <CardLabel icon={<LuHeart className="h-4 w-4" />} label="Values" tone="dark" />
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map(({ title, description }, i) => (

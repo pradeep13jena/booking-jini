@@ -143,7 +143,7 @@ function Connections() {
       <div className="mt-12">
         <ChipCards groups={CONNECTION_GROUPS} cols={2} />
       </div>
-      <Reveal className="mt-4 flex flex-col gap-3 rounded-2xl bg-[#1E0D01] px-6 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
+      <Reveal className="mt-4 flex flex-col gap-3 rounded-2xl bg-[#1E0D01] px-5 py-4 text-white sm:px-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm">{MORE_CONNECTIONS.text}</p>
         <Link
           href={MORE_CONNECTIONS.cta.href}
@@ -159,10 +159,10 @@ function Connections() {
 
 function PmsIntegration() {
   return (
-    <Section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+    <Section className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
       <Reveal>
         <Badge className="mb-4">PMS integration</Badge>
-        <h2 className="font-heading text-3xl font-medium tracking-tight text-[#1E0D01] md:text-5xl">
+        <h2 className="font-heading text-3xl font-medium tracking-tight text-[#1E0D01] md:text-4xl lg:text-5xl">
           Already using a PMS? Keep it.
         </h2>
         <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#1E0D01]/60 md:text-base">
@@ -202,11 +202,11 @@ function Resources() {
               href={resource.href}
               className="group flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_4px_24px_rgba(30,13,1,0.05)] transition-shadow duration-300 hover:shadow-[0_12px_36px_rgba(30,13,1,0.1)]"
             >
-              <div className={cn("flex h-36 flex-col justify-end p-6", COVER_TONE[resource.tone])}>
+              <div className={cn("flex h-32 flex-col justify-end p-5 sm:h-36 sm:p-6", COVER_TONE[resource.tone])}>
                 <p className="font-heading text-4xl leading-none font-semibold">{resource.cover}</p>
                 <p className="mt-1 text-[10px] font-medium tracking-[0.14em] uppercase opacity-80">{resource.kind}</p>
               </div>
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <p className="flex-1 font-heading text-lg font-semibold text-[#1E0D01]">{resource.title}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                   {resource.cta}

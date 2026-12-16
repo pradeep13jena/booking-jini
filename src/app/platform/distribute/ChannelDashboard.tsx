@@ -63,7 +63,7 @@ function ConnectPanel() {
     <>
       <ul className="space-y-2">
         {CONNECT_STEPS.map((step) => (
-          <li key={step.label} className="flex items-center justify-between gap-3 rounded-xl bg-[#F7F3EF] px-4 py-3 text-xs">
+          <li key={step.label} className="flex items-center justify-between gap-3 rounded-xl bg-[#F7F3EF] px-3 py-3 text-xs sm:px-4">
             <span className="flex items-center gap-3 text-[#1E0D01]">
               <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
                 <LuCheck aria-hidden className="h-3 w-3" strokeWidth={3} />
@@ -109,7 +109,7 @@ function PricingPanel() {
   return (
     <ul className="space-y-2">
       {DEMAND_DAYS.map((day) => (
-        <li key={day.day} className="grid grid-cols-[1fr_auto_auto] items-center gap-3 rounded-xl bg-[#F7F3EF] px-4 py-3 text-xs">
+        <li key={day.day} className="grid grid-cols-[1fr_auto_auto] items-center gap-2 rounded-xl bg-[#F7F3EF] px-3 py-3 text-xs sm:gap-3 sm:px-4">
           <span className="font-medium text-[#1E0D01]">{day.day}</span>
           <span className={cn("rounded-full px-2.5 py-1 font-medium", DEMAND_TONE[day.demand])}>{day.demand}</span>
           <span className="text-right text-[#1E0D01]">
@@ -135,7 +135,7 @@ export function ChannelDashboard() {
   const panel = PANELS[active];
 
   return (
-    <DarkPanel className="mt-12 grid grid-cols-1 gap-6 p-4 md:p-6 lg:grid-cols-[2fr_3fr] lg:gap-8">
+    <DarkPanel className="mt-10 grid grid-cols-1 gap-4 p-3 sm:mt-12 sm:gap-6 sm:p-4 md:p-6 lg:grid-cols-[2fr_3fr] lg:gap-8">
       <div role="tablist" aria-label="Channel Manager views" className="flex flex-col gap-1">
         {DASHBOARD_TABS.map((tab) => {
           const selected = tab.id === active;
@@ -149,7 +149,7 @@ export function ChannelDashboard() {
               aria-controls="dist-panel"
               onClick={() => setActive(tab.id)}
               className={cn(
-                "rounded-2xl px-4 py-3.5 text-left transition-colors duration-300",
+                "rounded-2xl px-3 py-3 text-left transition-colors duration-300 sm:px-4 sm:py-3.5",
                 selected ? "bg-white/10" : "hover:bg-white/5"
               )}
             >
@@ -166,7 +166,7 @@ export function ChannelDashboard() {
         id="dist-panel"
         role="tabpanel"
         aria-labelledby={`dist-tab-${active}`}
-        className="rounded-3xl bg-white p-4 text-[#1E0D01] md:p-5"
+        className="rounded-3xl bg-white p-3 text-[#1E0D01] sm:p-4 md:p-5"
       >
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="text-sm font-semibold">{panel.title}</p>
@@ -184,8 +184,8 @@ export function ChannelDashboard() {
             <panel.Body />
             <dl className="mt-4 grid grid-cols-3 gap-2">
               {DASHBOARD_STATS[active].map((stat) => (
-                <div key={stat.label} className="rounded-xl bg-[#F7F3EF] p-3">
-                  <dd className="font-heading text-base font-semibold sm:text-lg">{stat.value}</dd>
+                <div key={stat.label} className="min-w-0 rounded-xl bg-[#F7F3EF] p-2.5 sm:p-3">
+                  <dd className="font-heading text-sm font-semibold break-words sm:text-lg">{stat.value}</dd>
                   <dt className="mt-0.5 text-[11px] leading-snug text-[#1E0D01]/60">{stat.label}</dt>
                 </div>
               ))}

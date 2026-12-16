@@ -41,7 +41,7 @@ export function PlatformHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_20%,rgba(255,196,196,0.35),transparent_70%)]"
       />
 
-      <div className="container relative flex flex-col items-center px-6 pt-14 pb-10 text-center md:pt-20">
+      <div className="container relative flex flex-col items-center px-5 pt-10 pb-10 text-center sm:px-6 sm:pt-14 md:pt-20">
         <motion.span
           variants={fadeUpVariants}
           initial={initial}
@@ -53,7 +53,7 @@ export function PlatformHero() {
           One platform · Four pillars
         </motion.span>
 
-        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-6xl">
+        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl lg:text-6xl">
           <motion.span variants={lineVariants} initial={initial} animate="visible" custom={0} className="block">
             Sell, fill, run and retain.
           </motion.span>
@@ -84,10 +84,10 @@ export function PlatformHero() {
           initial={initial}
           animate="visible"
           custom={CONTENT_DELAY + 0.1}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3"
+          className="mt-8 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center"
         >
-          <ArrowPillLink href="/contact" text="Book a Demo" />
-          <OutlinePillLink href="https://irof.keyio.ai/" text="Get Free Revenue Check" newTab />
+          <ArrowPillLink href="/contact" text="Book a Demo" className="justify-between sm:justify-start" />
+          <OutlinePillLink href="https://irof.keyio.ai/" text="Get Free Revenue Check" newTab className="text-center" />
         </motion.div>
 
         <motion.div
@@ -95,10 +95,10 @@ export function PlatformHero() {
           initial={initial}
           animate="visible"
           custom={CONTENT_DELAY + 0.2}
-          className="mt-12 w-full max-w-5xl rounded-3xl bg-white p-6 text-left shadow-[0_4px_24px_rgba(30,13,1,0.05)] md:p-8"
+          className="mt-10 w-full max-w-5xl rounded-3xl bg-white p-5 text-left shadow-[0_4px_24px_rgba(30,13,1,0.05)] sm:mt-12 sm:p-6 md:p-8"
         >
           {/* 2×2 on phones, one row from md */}
-          <StatRow stats={HERO_STATS} className="grid-cols-2! gap-y-6 md:grid-cols-4!" />
+          <StatRow stats={HERO_STATS} className="grid-cols-2! gap-y-6 md:grid-cols-4! max-md:[&>div:nth-child(3)]:border-l-0 max-md:[&>div:nth-child(3)]:pl-0" />
         </motion.div>
       </div>
     </section>

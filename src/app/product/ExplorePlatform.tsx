@@ -31,7 +31,7 @@ export function ExplorePlatform() {
 
   return (
     <section id="explore" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="All Products"
           icon={<LuRocket className="h-3.5 w-3.5 text-primary" />}
@@ -39,7 +39,7 @@ export function ExplorePlatform() {
           description="Four pillars that follow your guest from first search to repeat stay, on one login, one guest database and one support team."
         />
 
-        <Reveal className="mt-10 rounded-4xl bg-[#F7F3EF] p-2">
+        <Reveal className="mt-10 rounded-3xl bg-[#F7F3EF] p-2 sm:rounded-4xl">
           <div className="grid grid-cols-1 gap-2 lg:grid-cols-[2fr_3fr]">
             <div role="tablist" aria-orientation="vertical" aria-label="Product pillars" onKeyDown={onKeyDown} className="flex flex-col gap-2">
               {PILLARS.map((p, i) => {
@@ -59,7 +59,7 @@ export function ExplorePlatform() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
                     className={cn(
-                      "group flex flex-1 items-start gap-4 rounded-3xl p-5 text-left transition-colors duration-300",
+                      "group flex flex-1 items-start gap-3 rounded-3xl p-4 text-left sm:gap-4 sm:p-5 transition-colors duration-300",
                       selected ? "bg-[#1E0D01] text-white" : "bg-white text-[#1E0D01] hover:bg-[#FFFAF6]"
                     )}
                   >
@@ -75,7 +75,7 @@ export function ExplorePlatform() {
                       <span className="block text-[11px] font-semibold tracking-[0.14em] text-primary uppercase">
                         {pad(i + 1)} · {p.eyebrow}
                       </span>
-                      <span className="mt-1 block font-heading text-2xl font-medium">{p.name}</span>
+                      <span className="mt-1 block font-heading text-xl font-medium sm:text-2xl">{p.name}</span>
                       <span className={cn("mt-1 block text-sm leading-relaxed", selected ? "text-white/70" : "text-[#1E0D01]/60")}>
                         {p.tagline}
                       </span>
@@ -107,11 +107,11 @@ export function ExplorePlatform() {
                   exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
                 >
-                  <div className="relative flex flex-col gap-3 overflow-hidden bg-linear-to-r from-[#FFF4EC] to-white px-6 py-7 md:flex-row md:items-center md:justify-between md:px-8">
+                  <div className="relative flex flex-col gap-3 overflow-hidden bg-linear-to-r from-[#FFF4EC] to-white px-5 py-6 sm:px-6 sm:py-7 md:flex-row md:items-center md:justify-between md:px-8">
                     {/* Oversized outlined pillar number as a watermark */}
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute -top-6 right-4 font-heading text-[10rem] leading-none font-semibold text-transparent [-webkit-text-stroke:2px_rgba(249,117,24,0.12)]"
+                      className="pointer-events-none absolute -top-6 right-4 font-heading text-[7rem] leading-none sm:text-[10rem] font-semibold text-transparent [-webkit-text-stroke:2px_rgba(249,117,24,0.12)]"
                     >
                       {pad(active + 1)}
                     </span>
@@ -119,12 +119,12 @@ export function ExplorePlatform() {
                       <p className="text-[11px] font-semibold tracking-[0.14em] text-primary uppercase">
                         {pad(active + 1)} · {pillar.eyebrow}
                       </p>
-                      <h3 className="mt-1 font-heading text-4xl font-medium text-[#1E0D01]">{pillar.name}</h3>
+                      <h3 className="mt-1 font-heading text-3xl font-medium text-[#1E0D01] sm:text-4xl">{pillar.name}</h3>
                     </div>
                     <p className="relative max-w-xs text-sm leading-relaxed text-[#1E0D01]/60">{pillar.tagline}</p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-x-8 gap-y-8 px-6 py-7 sm:grid-cols-2 md:px-8">
+                  <div className="grid grid-cols-1 gap-x-8 gap-y-8 px-5 py-6 sm:grid-cols-2 sm:px-6 sm:py-7 md:px-8">
                     {pillar.categories.map((category) => (
                       <div key={category.name}>
                         <p className="border-b border-black/5 pb-3 text-[11px] font-medium tracking-[0.14em] text-[#1E0D01]/50 uppercase">
@@ -168,7 +168,7 @@ export function ExplorePlatform() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="block rounded-full border border-white/15 bg-white px-3.5 py-1.5 text-xs font-medium text-[#1E0D01] transition-colors duration-200 hover:bg-primary hover:text-white"
+                    className="block rounded-full border border-white/15 bg-white px-3.5 py-2 text-xs md:py-1.5 font-medium text-[#1E0D01] transition-colors duration-200 hover:bg-primary hover:text-white"
                   >
                     {link.label}
                   </Link>

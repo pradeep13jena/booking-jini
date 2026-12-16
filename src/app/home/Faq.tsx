@@ -142,7 +142,7 @@ export function Faq({ items = FAQS, font = "sans" }: { items?: FaqItem[]; font?:
 
   return (
     <section className="w-full">
-      <div className="container grid grid-cols-1 gap-10 px-6 py-16 md:py-20 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <div className="container grid grid-cols-1 gap-8 px-6 py-12 md:gap-10 md:py-16 lg:grid-cols-[2fr_3fr] lg:gap-16">
         {/* Left column stays in view while the answers scroll */}
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
@@ -184,7 +184,7 @@ export function Faq({ items = FAQS, font = "sans" }: { items?: FaqItem[]; font?:
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     className={cn(
-                      "flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[#1E0D01]",
+                      "flex min-h-12 w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-5 text-[#1E0D01]",
                       heading ? "text-base font-semibold md:text-lg" : "text-sm font-medium md:text-base"
                     )}
                   >
@@ -211,7 +211,7 @@ export function Faq({ items = FAQS, font = "sans" }: { items?: FaqItem[]; font?:
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="space-y-3 px-5 pb-5 text-sm leading-relaxed text-[#1E0D01]/60">
+                      <div className="space-y-3 px-4 pb-5 text-sm sm:px-5 leading-relaxed text-[#1E0D01]/60">
                         {typeof answer === "string" ? <p>{answer}</p> : answer}
                       </div>
                     </motion.div>

@@ -28,7 +28,7 @@ export function StoryCover({
   return (
     <div
       className={cn(
-        "relative flex min-h-64 flex-col justify-end overflow-hidden bg-linear-to-b from-[#E9E5E0] via-[#A39A92] to-[#2E2622] p-6 md:min-h-80 md:p-8",
+        "relative flex min-h-64 flex-col justify-end overflow-hidden bg-linear-to-b from-[#E9E5E0] via-[#A39A92] to-[#2E2622] p-5 pt-16 sm:p-6 sm:pt-16 md:min-h-80 md:p-8",
         className
       )}
     >
@@ -72,7 +72,7 @@ export function StoryStats({ stats, className }: { stats: CaseStudy["stats"]; cl
   return (
     <dl className={cn("grid grid-cols-1 divide-y divide-black/5 sm:grid-cols-3 sm:divide-x sm:divide-y-0", className)}>
       {stats.map((stat, i) => (
-        <div key={i} className="flex flex-col-reverse gap-2 px-6 py-5 md:px-8 md:py-6">
+        <div key={i} className="flex flex-col-reverse gap-2 px-5 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6">
           <dt className="text-xs leading-snug text-[#1E0D01]/60">{stat.label}</dt>
           <dd className="font-heading text-3xl font-medium tracking-tight text-[#1E0D01] md:text-4xl">
             {stat.value}
@@ -121,7 +121,7 @@ export function StoryCard({ story, number }: { story: CaseStudy; number: number 
       <StoryCover story={story} number={number} />
       <StoryStats stats={story.stats} className="border-b border-black/5" />
 
-      <div className="grid grid-cols-1 gap-8 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:gap-12 md:p-8">
+      <div className="grid grid-cols-1 gap-8 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:gap-12 md:p-8">
         <div>
           <h4 className="font-heading text-xl font-medium text-[#1E0D01]">{story.summaryHeading}</h4>
           <p className="mt-3 text-sm leading-relaxed text-[#1E0D01]/65">{story.summary}</p>

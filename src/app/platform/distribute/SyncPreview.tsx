@@ -7,7 +7,7 @@ export function SyncPreview() {
 
   return (
     <PreviewFrame dark>
-      <div className="rounded-2xl bg-white/5 p-4">
+      <div className="rounded-2xl bg-white/5 p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs text-white/60">{caption}</p>
@@ -20,7 +20,7 @@ export function SyncPreview() {
 
         <ul className="mt-4 space-y-2">
           {channels.map((channel) => (
-            <li key={channel} className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm">
+            <li key={channel} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-3 py-3 text-sm sm:px-4">
               <span>{channel}</span>
               <span className="flex items-center gap-1.5 text-xs text-white/70">
                 <span className="size-1.5 rounded-full bg-emerald-400" />

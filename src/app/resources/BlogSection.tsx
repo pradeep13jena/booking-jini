@@ -35,11 +35,11 @@ export function BlogSection({ posts, categories }: { posts: Post[]; categories: 
 
   return (
     <section id="blog" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading badge="Blog" title="Latest from the blog" align="left" />
 
-          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-1 self-start rounded-full bg-white p-1 md:self-auto">
+          <div role="group" aria-label="Filter by category" className="flex max-w-full gap-1 self-start overflow-x-auto rounded-full bg-white p-1 [scrollbar-width:none] md:self-auto lg:flex-wrap [&::-webkit-scrollbar]:hidden">
             {[{ id: ALL, title: "All" }, ...tabs].map((tab) => {
               const selected = tab.id === category;
               return (
@@ -49,7 +49,7 @@ export function BlogSection({ posts, categories }: { posts: Post[]; categories: 
                   aria-pressed={selected}
                   onClick={() => setCategory(tab.id)}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-300",
+                    "shrink-0 rounded-full px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors duration-300 lg:py-1.5",
                     selected ? "bg-[#1E0D01] text-white" : "text-[#1E0D01]/70 hover:text-[#1E0D01]"
                   )}
                 >

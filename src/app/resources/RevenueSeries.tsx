@@ -14,9 +14,9 @@ export function RevenueSeries() {
 
   return (
     <section id="series" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <Reveal>
-          <div className="grid grid-cols-1 gap-3 rounded-3xl bg-[#1E0D01] p-2 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 rounded-3xl bg-[#1E0D01] p-2 lg:grid-cols-2">
             <div className="flex flex-col p-5 text-white md:p-8">
               <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium">
                 <span className="flex size-4 items-center justify-center rounded-full bg-primary">
@@ -57,7 +57,7 @@ export function RevenueSeries() {
               />
             </div>
 
-            <ol className="flex flex-col gap-1 rounded-2xl bg-white p-3">
+            <ol className="flex flex-col gap-1 rounded-2xl bg-white p-2 sm:p-3">
               {weeks.map((week) => {
                 const label = String(week.week).padStart(2, "0");
                 const highlight = week.week === latestWeek;
@@ -95,14 +95,14 @@ export function RevenueSeries() {
                       <Link
                         href={week.href}
                         className={cn(
-                          "flex items-center gap-3 rounded-xl p-3 transition-colors duration-300",
+                          "flex items-center gap-2.5 rounded-xl p-2.5 transition-colors duration-300 sm:gap-3 sm:p-3",
                           highlight ? "bg-[#FDE6D6]" : "hover:bg-[#FBF3EE]"
                         )}
                       >
                         {row}
                       </Link>
                     ) : (
-                      <div className="flex items-center gap-3 p-3">{row}</div>
+                      <div className="flex items-center gap-2.5 p-2.5 sm:gap-3 sm:p-3">{row}</div>
                     )}
                   </li>
                 );

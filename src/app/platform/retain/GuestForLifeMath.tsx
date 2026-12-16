@@ -38,7 +38,7 @@ function Scenario({ title, otaStays, perStay }: { title: string; otaStays: numbe
           return <StayTile key={i} index={i} ota={ota} amount={ota ? rupees(perStay) : "₹0"} />;
         })}
       </ul>
-      <div className="mt-3 flex items-center justify-between text-xs">
+      <div className="mt-3 flex items-center justify-between gap-3 text-xs">
         <span className="text-[#1E0D01]/60">Commission paid</span>
         <span className="font-semibold">{rupees(perStay * otaStays)}</span>
       </div>
@@ -53,10 +53,10 @@ export function GuestForLifeMath() {
   const kept = perStay * (GUEST_MATH.stays - 1);
 
   return (
-    <DarkPanel className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+    <DarkPanel className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2">
       <div>
         <Eyebrow>{GUEST_MATH.label}</Eyebrow>
-        <h2 className="mt-4 font-heading text-3xl leading-tight font-medium tracking-tight md:text-5xl">{GUEST_MATH.title}</h2>
+        <h2 className="mt-4 font-heading text-3xl leading-tight font-medium tracking-tight md:text-4xl lg:text-5xl">{GUEST_MATH.title}</h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70 md:text-base">
           One guest, four stays over three years, {rupees(GUEST_MATH.stayValue)} a stay, at {rate}% OTA commission. Here’s the
           difference Retain makes.
@@ -70,7 +70,7 @@ export function GuestForLifeMath() {
               aria-checked={r === rate}
               onClick={() => setRate(r)}
               className={cn(
-                "rounded-full px-4 py-2 text-xs font-medium transition-colors duration-300",
+                "rounded-full px-4 py-3 text-xs font-medium transition-colors duration-300 sm:py-2",
                 r === rate ? "bg-white text-[#1E0D01]" : "text-white/70 hover:text-white"
               )}
             >
@@ -81,7 +81,7 @@ export function GuestForLifeMath() {
         <div className="mt-6">
           <Link
             href={GUEST_MATH.cta.href}
-            className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(249,115,22,0.4)]"
+            className="group inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(249,115,22,0.4)]"
           >
             {GUEST_MATH.cta.text}
             <LuArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -89,11 +89,11 @@ export function GuestForLifeMath() {
         </div>
       </div>
 
-      <div className="space-y-5 rounded-3xl bg-white p-5 text-[#1E0D01] md:p-6">
+      <div className="space-y-5 rounded-3xl bg-white p-4 text-[#1E0D01] sm:p-5 md:p-6">
         <Scenario title="Every stay through an OTA" otaStays={GUEST_MATH.stays} perStay={perStay} />
         <div className="border-t border-black/5" />
         <Scenario title="First stay via OTA, then direct with Retain" otaStays={1} perStay={perStay} />
-        <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#FFF1E6] p-4" aria-live="polite">
+        <div className="flex flex-col items-start justify-between gap-2 rounded-2xl bg-[#FFF1E6] p-4 sm:flex-row sm:items-center sm:gap-4" aria-live="polite">
           <span>
             <span className="block text-sm font-semibold">Kept per guest: {rupees(kept)}</span>
             <span className="block text-xs text-[#1E0D01]/60">

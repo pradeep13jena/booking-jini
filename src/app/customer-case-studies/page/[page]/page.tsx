@@ -39,7 +39,7 @@ export default async function CustomerStoriesPage({ params }: Props) {
 
   return (
     <main className="w-full">
-      <header className="container px-6 pt-14 md:pt-20">
+      <header className="container px-6 pt-12 md:pt-16 lg:pt-20">
         <div className="mx-auto max-w-5xl">
           <Link
             href={CASE_STUDIES_PATH}
@@ -49,7 +49,7 @@ export default async function CustomerStoriesPage({ params }: Props) {
             Customer case studies
           </Link>
           <Reveal>
-            <h1 className="mt-6 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-5xl">
+            <h1 className="mt-6 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl">
               Real hotels. <span className="text-primary">Real rupees.</span>
             </h1>
             <p className="mt-3 text-sm text-[#1E0D01]/60 md:text-base">

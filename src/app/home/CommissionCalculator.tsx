@@ -128,6 +128,7 @@ function Slider({
         </output>
       </div>
 
+      {/* Bigger thumb and track below lg for touch; touch-pan-y keeps vertical page scroll */}
       <input
         id={id}
         type="range"
@@ -136,7 +137,7 @@ function Slider({
         step={config.step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-4 h-1 w-full cursor-pointer appearance-none rounded-full bg-[#5C5752] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-black/20 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-black/20 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_1px_4px_rgba(30,13,1,0.25)] [&::-webkit-slider-thumb]:transition-transform active:[&::-webkit-slider-thumb]:scale-110"
+        className="mt-4 h-1.5 w-full cursor-pointer touch-pan-y lg:h-1 appearance-none rounded-full bg-[#5C5752] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-moz-range-thumb]:size-6 lg:[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-black/20 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-6 lg:[&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-black/20 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_1px_4px_rgba(30,13,1,0.25)] [&::-webkit-slider-thumb]:transition-transform active:[&::-webkit-slider-thumb]:scale-110"
       />
     </div>
   );
@@ -156,7 +157,7 @@ export function CommissionCalculator() {
 
   return (
     <section id="commission-calculator" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="Commission calculator"
           icon={<LuCalculator className="h-3.5 w-3.5 text-primary" />}
@@ -165,7 +166,7 @@ export function CommissionCalculator() {
         />
 
         <Reveal className="mt-10 grid grid-cols-1 overflow-hidden rounded-3xl bg-white md:grid-cols-2">
-          <div className="flex flex-col gap-8 p-6 md:p-8">
+          <div className="flex flex-col gap-7 p-5 sm:gap-8 sm:p-6 md:p-8">
             {INPUTS.map((config) => (
               <Slider
                 key={config.key}
@@ -176,24 +177,24 @@ export function CommissionCalculator() {
             ))}
           </div>
 
-          <div className="relative flex flex-col overflow-hidden border-t border-black/5 bg-[#F7F5F3] p-6 md:border-t-0 md:border-l md:p-8">
+          <div className="relative flex flex-col overflow-hidden border-t border-black/5 bg-[#F7F5F3] p-5 sm:p-6 md:border-t-0 md:border-l md:p-8">
             <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#FFD9BF]/60 blur-3xl" />
 
             <p className="relative text-sm text-[#1E0D01]/60">You pay OTAs every year</p>
             <AnimatedAmount
               value={result.otaPaid}
-              className="relative mt-1 font-heading text-5xl font-bold tracking-tight text-[#1E0D01] tabular-nums md:text-6xl"
+              className="relative mt-1 font-heading text-4xl font-bold tracking-tight text-[#1E0D01] tabular-nums sm:text-5xl lg:text-6xl"
             />
 
             <p className="relative mt-6 text-sm text-[#1E0D01]/60">You could keep every year</p>
             <AnimatedAmount
               value={result.yearlySaving}
-              className="relative mt-1 font-heading text-5xl font-bold tracking-tight text-primary tabular-nums md:text-6xl"
+              className="relative mt-1 font-heading text-4xl font-bold tracking-tight text-primary tabular-nums sm:text-5xl lg:text-6xl"
             />
 
             <dl className="relative mt-6">
               {rows.map((row) => (
-                <div key={row.label} className="flex items-center justify-between gap-4 border-t border-black/5 py-4">
+                <div key={row.label} className="flex items-center justify-between gap-4 border-t border-black/5 py-3 sm:py-4">
                   <dt className="text-sm text-[#1E0D01]">{row.label}</dt>
                   <dd className="text-sm font-semibold text-[#1E0D01] tabular-nums">{row.value}</dd>
                 </div>
@@ -208,7 +209,7 @@ export function CommissionCalculator() {
               text="Get My Exact Number"
               href="/contact"
               colorDirection="left"
-              className="relative mt-5 self-start font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.35)]"
+              className="relative mt-5 w-full justify-center py-3 font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.35)] sm:w-auto sm:self-start sm:py-2.5"
             />
           </div>
         </Reveal>

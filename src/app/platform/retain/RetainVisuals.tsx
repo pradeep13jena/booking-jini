@@ -9,7 +9,7 @@ export function GuestProfilePreview() {
   const p = PROFILE_PREVIEW;
   return (
     <PreviewFrame>
-      <div className="rounded-2xl bg-[#F7F3EF] p-4">
+      <div className="rounded-2xl bg-[#F7F3EF] p-3 sm:p-4">
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#FFF1E6] text-xs font-semibold text-primary">
@@ -24,7 +24,7 @@ export function GuestProfilePreview() {
         </div>
         <dl className="mt-3 grid grid-cols-3 gap-2">
           {p.cells.map((cell) => (
-            <div key={cell.label} className="rounded-xl bg-white p-3">
+            <div key={cell.label} className="min-w-0 rounded-xl bg-white p-2.5 sm:p-3">
               <dt className="text-[11px] text-[#1E0D01]/60">{cell.label}</dt>
               <dd className="mt-1 text-sm font-semibold md:text-base">{cell.value}</dd>
             </div>

@@ -46,7 +46,7 @@ const eyebrow = "text-[11px] font-medium tracking-[0.15em] uppercase";
 export function OurStory() {
   return (
     <section id="our-story" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Our story"
           icon={<LuBookOpen className="h-3.5 w-3.5 text-primary" />}
@@ -58,10 +58,10 @@ export function OurStory() {
         />
 
         {/* Agency vs direct comparison */}
-        <div className="relative mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="relative mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10">
           <Reveal className="rounded-3xl bg-white p-6 md:p-8">
             <p className={`${eyebrow} text-[#1E0D01]/60`}>Booked through an agency</p>
-            <p className="mt-8 font-heading text-6xl leading-none font-medium tracking-tight text-[#1E0D01] md:text-8xl">
+            <p className="mt-6 font-heading text-6xl leading-none font-medium tracking-tight text-[#1E0D01] sm:mt-8 md:text-7xl lg:text-8xl">
               30–35<span className="text-primary">%</span>
             </p>
             <p className="mt-4 max-w-56 text-sm leading-relaxed text-[#1E0D01]/60">
@@ -76,7 +76,7 @@ export function OurStory() {
             />
             <div className="relative">
               <p className={`${eyebrow} text-primary`}>Booked direct</p>
-              <p className="mt-8 font-heading text-6xl leading-none font-medium tracking-tight text-white md:text-8xl">
+              <p className="mt-6 font-heading text-6xl leading-none font-medium tracking-tight text-white sm:mt-8 md:text-7xl lg:text-8xl">
                 15<span className="text-primary">%</span>
               </p>
               <p className="mt-4 max-w-56 text-sm leading-relaxed text-white/70">
@@ -91,7 +91,7 @@ export function OurStory() {
           </span>
         </div>
 
-        <Reveal className="group mt-3 flex flex-col gap-3 rounded-2xl bg-[#FDE6D6] px-6 py-5 md:flex-row md:items-center md:justify-between">
+        <Reveal className="group mt-3 flex flex-col gap-3 rounded-2xl bg-[#FDE6D6] px-5 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p className="text-sm text-[#1E0D01]/70">
             The hotel would rather give the guest a discount than give the agency a commission.
           </p>
@@ -101,7 +101,7 @@ export function OurStory() {
           </p>
         </Reveal>
 
-        <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-3">
           {CHAPTERS.map(({ title, body }, i) => (
             <Reveal
               as="li"
@@ -125,10 +125,10 @@ export function OurStory() {
         </ol>
 
         <Reveal className="mt-10 flex flex-col gap-4 border-t border-black/10 pt-8 md:flex-row md:items-end md:justify-between">
-          <blockquote className="flex items-start gap-4">
-            <RiDoubleQuotesL aria-hidden className="h-8 w-8 shrink-0 text-primary" />
+          <blockquote className="flex items-start gap-3 sm:gap-4">
+            <RiDoubleQuotesL aria-hidden className="h-6 w-6 shrink-0 text-primary sm:h-8 sm:w-8" />
             {/* TODO: replace with the founder's quote */}
-            <p className="font-heading text-2xl font-medium text-[#1E0D01] md:text-3xl">
+            <p className="font-heading text-xl font-medium text-[#1E0D01] sm:text-2xl md:text-3xl">
               We built Bookingjini with a simple belief: hotels should focus on hospitality, not the complexities of technology. Our purpose is to empower every hotelier with the tools, independence, and intelligence to grow on their own terms.
             </p>
           </blockquote>

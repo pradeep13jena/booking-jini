@@ -19,7 +19,7 @@ export function Results({
 }) {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Results"
           icon={<LuRocket className="h-3.5 w-3.5 text-primary" />}
@@ -27,7 +27,7 @@ export function Results({
           align={align}
         />
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {RESULTS.map((result, i) => (
             <Reveal as="li" key={result.hotel} index={i}>
               {/* Whole card is the link; hover lifts it and turns the arrow to point right */}
@@ -35,10 +35,10 @@ export function Results({
                 href={result.href}
                 className="group flex h-full flex-col rounded-4xl bg-white p-2 shadow-[0_4px_24px_rgba(30,13,1,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(249,117,24,0.12)]"
               >
-                <div className="px-5 pt-8 pb-10">
-                  <p className="font-heading text-7xl font-medium tracking-tight text-[#1E0D01] md:text-8xl">
+                <div className="px-5 pt-6 pb-8 md:pt-8 md:pb-10">
+                  <p className="font-heading text-6xl font-medium tracking-tight text-[#1E0D01] lg:text-8xl">
                     <CountUp value={result.value} />
-                    <span className="ml-1 text-4xl text-primary md:text-5xl">{result.accent}</span>
+                    <span className="ml-1 text-3xl text-primary lg:text-5xl">{result.accent}</span>
                   </p>
                   <p className="mt-6 max-w-xs text-base leading-relaxed text-[#1E0D01]/80 md:text-lg">{result.label}</p>
                 </div>

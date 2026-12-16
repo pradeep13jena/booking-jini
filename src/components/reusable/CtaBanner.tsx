@@ -48,7 +48,7 @@ export function CtaBanner({
 }: CtaBannerProps) {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <Reveal>
           {variant === "dark" ? (
             <DarkCard title={title} accent={accent} description={description} primary={primary} secondary={secondary} />
@@ -69,7 +69,7 @@ function OrangeCard({
   font,
 }: Pick<CtaBannerProps, "title" | "description" | "secondary" | "font"> & { primary: CtaLink }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-[#FF9900] px-6 py-16 text-center text-white md:py-24">
+    <div className="relative overflow-hidden rounded-3xl bg-[#FF9900] px-5 py-12 text-center text-white sm:px-6 sm:py-16 md:py-24">
       {/* Swoosh artwork; pinned bottom-left so the swooshes survive cropping on narrow screens */}
       <Image
         src={CTAimage}
@@ -92,17 +92,17 @@ function OrangeCard({
         </h2>
         <p className="mt-4 max-w-xl font-heading text-sm font-medium text-white/95 md:text-base">{description}</p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 font-heading">
+        <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 font-heading sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
           <AnimatedButton
             text={primary.text}
             href={primary.href}
             newTab={isExternal(primary.href)}
-            className="font-semibold"
+            className="w-full justify-center font-semibold sm:w-auto"
           />
           {secondary && (
             <Link
               href={secondary.href}
-              className="rounded-full bg-[#F86F15] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(200,70,0,0.35)] transition-colors duration-300 hover:bg-[#1E0D01]"
+              className="w-full rounded-full bg-[#F86F15] px-5 py-2.5 text-center text-sm font-semibold text-white shadow-[0_8px_20px_rgba(200,70,0,0.35)] transition-colors duration-300 hover:bg-[#1E0D01] sm:w-auto"
             >
               {secondary.text}
             </Link>
@@ -121,7 +121,7 @@ function DarkCard({
   secondary,
 }: Pick<CtaBannerProps, "title" | "accent" | "description" | "secondary"> & { primary: CtaLink }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-[#1E1410] px-6 py-14 text-white md:px-14 md:py-20">
+    <div className="relative overflow-hidden rounded-3xl bg-[#1E1410] px-5 py-12 text-white sm:px-6 sm:py-14 md:px-14 md:py-20">
       {/* Warm glows in the top-left and bottom-right corners */}
       <div
         aria-hidden
@@ -136,18 +136,18 @@ function DarkCard({
           </h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 md:text-base">{description}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <AnimatedButton
               text={primary.text}
               href={primary.href}
               newTab={isExternal(primary.href)}
               colorDirection="left"
-              className="px-6 py-3 font-semibold shadow-[0_10px_30px_rgba(249,117,24,0.45)]"
+              className="justify-center px-6 py-3 font-semibold shadow-[0_10px_30px_rgba(249,117,24,0.45)]"
             />
             {secondary && (
               <Link
                 href={secondary.href}
-                className="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-white hover:text-[#1E0D01]"
+                className="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-white hover:text-[#1E0D01]"
               >
                 {secondary.text}
               </Link>

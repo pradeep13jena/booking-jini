@@ -8,7 +8,7 @@ import { TOOLS } from "./data";
 export function FreeTools() {
   return (
     <section id="tools" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="Free tools"
           title="Put real numbers on your hotel"

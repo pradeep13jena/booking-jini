@@ -23,7 +23,7 @@ const PILLAR_CONTENT: Record<PillarId, ComponentType> = {
 // 01 → 02 → 03 → 04 bar; sticks under the navbar for the whole pillar
 function StepBar({ active, onSelect }: { active: PillarId; onSelect: (id: PillarId) => void }) {
   return (
-    <div className="sticky top-24 z-40 flex justify-center px-6 py-4">
+    <div className="sticky top-[73px] z-40 flex lg:top-24 justify-center px-4 py-3 sm:px-6 sm:py-4">
       <nav
         aria-label="Platform pillars"
         className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white bg-white/85 p-1.5 shadow-[0_8px_30px_rgba(30,13,1,0.08)] backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -78,11 +78,11 @@ function NextPillar({ current, onSelect }: { current: PillarId; onSelect: (id: P
   const next = PILLARS[nextIndex];
 
   return (
-    <div className="container px-6 pb-16 md:pb-24">
+    <div className="container px-5 pb-12 sm:px-6 md:pb-16 lg:pb-24">
       <button
         type="button"
         onClick={() => onSelect(next.id)}
-        className="group flex w-full items-center justify-between gap-4 rounded-3xl bg-white px-6 py-5 text-left shadow-[0_4px_24px_rgba(30,13,1,0.05)] transition-colors duration-300 hover:bg-[#FCF9F6] md:px-8"
+        className="group flex w-full flex-col items-start justify-between gap-4 rounded-3xl bg-white px-5 py-5 text-left sm:flex-row sm:items-center sm:px-6 shadow-[0_4px_24px_rgba(30,13,1,0.05)] transition-colors duration-300 hover:bg-[#FCF9F6] md:px-8"
       >
         <span>
           <span className="block text-[11px] font-medium tracking-[0.14em] text-primary uppercase">

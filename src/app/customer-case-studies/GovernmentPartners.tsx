@@ -8,7 +8,7 @@ import { GOVERNMENT_PARTNERS } from "./data";
 export function GovernmentPartners() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="Government partners"
           icon={<LuUsers className="h-3.5 w-3.5 text-primary" />}

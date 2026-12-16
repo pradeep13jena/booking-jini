@@ -53,7 +53,7 @@ const TRUST_POINTS: { icon: IconType; title: string; description: string }[] = [
 export function TrustGrid() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="Why hotels trust us"
           font="sans"
@@ -63,7 +63,7 @@ export function TrustGrid() {
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TRUST_POINTS.map(({ icon: Icon, title, description }, i) => (
             <Reveal key={title} index={i % 3}>
-              <div className="flex h-full flex-col items-center rounded-3xl border border-white bg-linear-to-b from-white to-[#FAF9F7] px-6 py-10 text-center shadow-[0_4px_24px_rgba(30,13,1,0.06)]">
+              <div className="flex h-full flex-col items-center rounded-3xl border border-white bg-linear-to-b from-white to-[#FAF9F7] px-5 py-8 text-center sm:px-6 sm:py-10 shadow-[0_4px_24px_rgba(30,13,1,0.06)]">
                 {/* Orange icon tile inside a soft halo */}
                 <span className="flex size-12 items-center justify-center rounded-full bg-primary/5">
                   <span className="flex size-7 items-center justify-center rounded-lg bg-linear-to-b from-[#FF8A2A] to-[#E0560B] text-white">

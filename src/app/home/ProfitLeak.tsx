@@ -53,17 +53,17 @@ function StatCard({
 export function ProfitLeak() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="The hidden cost of a full hotel"
           title="Your rooms are full. So why isn't your profit?"
           description="Occupancy looks good on paper. Then the OTA invoices, the rate mistakes and the extra staff hours eat the margin."
         />
 
-        {/* Bento grid: tall dark card left, two stat cards + wide CTA card right */}
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Reveal index={0} className="md:row-span-2">
-            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#1E0D01] p-8 text-white">
+        {/* Bento grid: tall dark card left, two stat cards + wide CTA card right; tablet: dark card full width, 2 cols below */}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal index={0} className="md:col-span-2 lg:col-span-1 lg:row-span-2">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#1E0D01] p-6 text-white sm:p-8">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary/40 blur-3xl"
@@ -73,7 +73,7 @@ export function ProfitLeak() {
                 Every OTA booking
               </p>
 
-              <p className="relative mt-auto pt-16 font-heading text-6xl font-bold tracking-tight md:text-7xl">
+              <p className="relative mt-auto pt-10 font-heading text-5xl font-bold tracking-tight sm:pt-16 sm:text-6xl md:text-7xl">
                 15–25<span className="text-primary">%</span>
               </p>
               <h3 className="relative mt-4 font-sans text-2xl font-semibold">
@@ -95,7 +95,7 @@ export function ProfitLeak() {
                   <span className="w-[10%] bg-primary" />
                   <span className="w-[15%] rounded-r-full bg-[repeating-linear-gradient(135deg,var(--color-primary)_0_3px,transparent_3px_6px)]" />
                 </div>
-                <div className="mt-2 flex justify-between text-xs">
+                <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs">
                   <span className="font-semibold">You keep ₹7,500–8,500</span>
                   <span className="text-primary">OTA takes ₹1,500–2,500</span>
                 </div>
@@ -162,8 +162,7 @@ export function ProfitLeak() {
               </div>
               <AnimatedButton
                 text="Calculate yours"
-                href="https://irof.keyio.ai/"
-                newTab
+                href="/#commission-calculator"
                 colorDirection="left"
                 className="self-start px-5 py-3 font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)] sm:self-auto"
               />

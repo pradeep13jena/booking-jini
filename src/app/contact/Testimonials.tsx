@@ -46,7 +46,7 @@ export function Testimonials() {
 
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             align="left"
@@ -65,7 +65,7 @@ export function Testimonials() {
           </Reveal>
         </div>
 
-        <Reveal index={1} className="mt-10">
+        <Reveal index={1} className="mt-8 md:mt-10">
           <ul
             ref={trackRef}
             aria-label="Customer testimonials"
@@ -74,7 +74,7 @@ export function Testimonials() {
             {TESTIMONIALS.map((t) => (
               <li
                 key={t.name}
-                className="flex shrink-0 basis-full snap-start flex-col rounded-2xl bg-white p-6 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(30,13,1,0.06)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]"
+                className="flex shrink-0 basis-full snap-start flex-col rounded-2xl bg-white p-5 transition-shadow sm:p-6 duration-300 hover:shadow-[0_12px_32px_rgba(30,13,1,0.06)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]"
               >
                 <div className="flex items-center gap-3">
                   <Image
@@ -90,7 +90,7 @@ export function Testimonials() {
                   </div>
                 </div>
 
-                <div className="mt-10 flex items-center gap-1.5">
+                <div className="mt-6 flex items-center gap-1.5 sm:mt-10">
                   <span className="flex gap-1 text-primary" role="img" aria-label={`${t.rating} out of 5 stars`}>
                     {Array.from({ length: 5 }).map((_, s) => (
                       <FaStar key={s} className={cn("h-3.5 w-3.5", s >= t.rating && "text-black/10")} />

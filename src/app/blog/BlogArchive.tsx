@@ -34,13 +34,13 @@ export function BlogArchive({
 
   return (
     <main className="w-full">
-      <section className="container px-6 pt-14 pb-16 md:pt-20 md:pb-20">
+      <section className="container px-6 pt-12 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
             <span className="inline-flex rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs font-medium text-[#1E0D01]">
               Blog
             </span>
-            <h1 className="mt-4 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-5xl">
+            <h1 className="mt-4 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl">
               {title}
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#1E0D01]/60 md:text-base">{description}</p>
@@ -74,16 +74,16 @@ export function BlogArchive({
 
         {!searching && (
           <nav aria-label="Blog categories" className="mt-10">
-            <ul className="flex flex-wrap gap-1 rounded-full bg-white p-1 sm:inline-flex">
+            <ul className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1 [scrollbar-width:none] sm:inline-flex lg:flex-wrap [&::-webkit-scrollbar]:hidden">
               {tabs.map((tab) => {
                 const active = tab.slug === activeCategory;
                 return (
-                  <li key={tab.slug ?? "all"}>
+                  <li key={tab.slug ?? "all"} className="shrink-0">
                     <Link
                       href={blogPageHref(1, tab.slug)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-300",
+                        "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors duration-300 lg:py-1.5",
                         active ? "bg-[#1E0D01] text-white" : "text-[#1E0D01]/70 hover:text-[#1E0D01]"
                       )}
                     >

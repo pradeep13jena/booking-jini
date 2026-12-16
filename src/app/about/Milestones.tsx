@@ -90,17 +90,17 @@ export function Milestones() {
   const current = MILESTONES[active];
 
   return (
-    <div className="mt-12 grid grid-cols-1 gap-10 rounded-3xl bg-white/40 p-4 md:mt-16 md:grid-cols-[1fr_1.35fr] md:p-8">
-      <Reveal className="md:sticky md:top-28 md:self-start">
+    <div className="mt-10 grid grid-cols-1 gap-8 rounded-3xl bg-white/40 p-3 sm:mt-12 sm:p-4 md:mt-16 md:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-10">
+      <Reveal className="lg:sticky lg:top-28 lg:self-start">
         <Pill icon={LuArrowRight}>Milestones</Pill>
-        <h3 className="mt-5 font-heading text-4xl leading-[1.05] font-medium tracking-tight text-[#1E0D01] md:text-5xl">
+        <h3 className="mt-5 font-heading text-3xl leading-[1.05] font-medium tracking-tight text-[#1E0D01] sm:text-4xl lg:text-5xl">
           From 20 hotels
           <br />
           to <span className="text-primary">9,300+</span>
         </h3>
 
         {/* Only meaningful while sticky, so desktop only */}
-        <div className="mt-8 hidden rounded-3xl bg-white p-6 shadow-[0_8px_32px_rgba(30,13,1,0.05)] md:block md:p-8">
+        <div className="mt-8 hidden rounded-3xl bg-white p-6 shadow-[0_8px_32px_rgba(30,13,1,0.05)] lg:block lg:p-8">
           <div className="flex items-center justify-between text-sm">
             <span className="text-[#1E0D01]/60">Now reading</span>
             <span className="text-primary tabular-nums">
@@ -139,7 +139,7 @@ export function Milestones() {
               key={year}
               data-index={i}
               aria-current={isActive ? "step" : undefined}
-              className="grid grid-cols-[64px_20px_1fr] gap-x-3 pb-4 last:pb-0 md:grid-cols-[100px_28px_1fr] md:gap-x-4"
+              className="grid grid-cols-[56px_16px_1fr] gap-x-2 pb-4 sm:grid-cols-[64px_20px_1fr] sm:gap-x-3 last:pb-0 md:grid-cols-[100px_28px_1fr] md:gap-x-4"
             >
               <span
                 className={cn(
@@ -188,7 +188,7 @@ export function Milestones() {
 
               <div
                 className={cn(
-                  "rounded-2xl border bg-white p-5 transition-all duration-300 md:p-6",
+                  "min-w-0 rounded-2xl border bg-white p-4 transition-all duration-300 sm:p-5 md:p-6",
                   isActive
                     ? "border-primary/50 shadow-[inset_3px_0_0_var(--color-primary),0_12px_32px_rgba(249,117,24,0.1)]"
                     : "border-transparent"

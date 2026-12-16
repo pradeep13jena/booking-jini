@@ -54,7 +54,7 @@ export function ProductHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_20%,rgba(255,196,196,0.35),transparent_70%)]"
       />
 
-      <div className="container relative flex flex-col items-center px-6 pt-14 pb-16 text-center md:pt-20 md:pb-20">
+      <div className="container relative flex flex-col items-center px-5 pt-14 pb-16 text-center sm:px-6 md:pt-20 md:pb-20">
         <motion.span
           variants={fadeUpVariants}
           initial={initial}
@@ -65,7 +65,7 @@ export function ProductHero() {
           The Bookingjini platform
         </motion.span>
 
-        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-6xl">
+        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl md:text-6xl">
           <motion.span variants={lineVariants} initial={initial} animate="visible" custom={0} className="block">
             One platform.
           </motion.span>
@@ -90,11 +90,11 @@ export function ProductHero() {
           initial={initial}
           animate="visible"
           custom={CONTENT_DELAY + 0.1}
-          className="mt-8 flex flex-col items-center gap-3 sm:flex-row"
+          className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center"
         >
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#1E0D01] py-2 pr-2 pl-5 text-base font-semibold text-white transition-all duration-300 hover:shadow-[0_10px_28px_rgba(30,13,1,0.25)] active:scale-[0.98]"
+            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#1E0D01] py-2 pr-2 pl-5 text-base font-semibold text-white transition-all duration-300 hover:shadow-[0_10px_28px_rgba(30,13,1,0.25)] active:scale-[0.98]"
           >
             Book a Demo
             <span className="flex size-8 items-center justify-center rounded-full bg-white text-[#1E0D01] transition-transform duration-300 group-hover:-rotate-45">
@@ -103,7 +103,7 @@ export function ProductHero() {
           </Link>
           <Link
             href="#explore"
-            className="rounded-full border border-[#1E0D01]/20 bg-white/60 px-6 py-3 text-base font-semibold text-[#1E0D01] transition-colors duration-300 hover:border-[#1E0D01] hover:bg-white"
+            className="rounded-full border border-[#1E0D01]/20 bg-white/60 px-6 py-3 text-center text-base font-semibold text-[#1E0D01] transition-colors duration-300 hover:border-[#1E0D01] hover:bg-white"
           >
             Explore all products
           </Link>
@@ -114,7 +114,7 @@ export function ProductHero() {
           initial={initial}
           animate="visible"
           custom={CONTENT_DELAY + 0.2}
-          className="mt-12 inline-flex flex-wrap items-center justify-center gap-y-2 rounded-full border border-black/5 bg-white/70 py-1.5 pr-4 pl-1.5 text-sm text-[#1E0D01]/70"
+          className="mt-10 inline-flex flex-wrap items-center justify-center gap-y-2 rounded-3xl border border-black/5 bg-white/70 py-1.5 pr-4 pl-1.5 text-sm sm:mt-12 sm:rounded-full text-[#1E0D01]/70"
         >
           <span className="mr-3 flex -space-x-2">
             {HERO_AVATARS.map((src) => (
@@ -153,7 +153,7 @@ export function ProductHero() {
             onClick={toggleSound}
             aria-pressed={!muted}
             aria-label={muted ? "Turn sound on" : "Turn sound off"}
-            className="absolute right-5 bottom-5 flex items-center gap-2 rounded-full bg-[#1E0D01]/80 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-sm transition-colors duration-300 hover:bg-primary md:right-7 md:bottom-7"
+            className="absolute right-3 bottom-3 flex items-center sm:right-5 sm:bottom-5 gap-2 rounded-full bg-[#1E0D01]/80 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-sm transition-colors duration-300 hover:bg-primary md:right-7 md:bottom-7"
           >
             {muted ? <LuVolumeX className="h-4 w-4" /> : <LuVolume2 className="h-4 w-4" />}
             {muted ? "Sound off" : "Sound on"}

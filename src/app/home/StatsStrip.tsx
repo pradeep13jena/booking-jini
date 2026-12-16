@@ -22,16 +22,17 @@ export function StatsStrip({ delay = 0 }: { delay?: number }) {
 
   return (
     <section className="w-full">
-      <div className="container flex justify-center px-6 py-7">
+      <div className="container flex justify-center px-5 py-6 sm:px-6 md:py-7">
+        {/* Wraps onto several lines below lg, so it is a rounded card there and a pill on desktop */}
         <motion.div
           initial={initial}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay, ease: "easeOut" }}
-          className="relative flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border border-black/10 bg-white/40 py-2 pr-5 pl-2 text-base text-[#1E0D01] md:text-xl"
+          className="relative flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-3xl border border-black/10 bg-white/40 px-4 py-3 text-sm text-[#1E0D01] sm:text-base lg:rounded-full lg:py-2 lg:pr-5 lg:pl-2 lg:text-xl"
         >
           {/* Dots on the pill's ends, matching the frame dots */}
-          <span aria-hidden className="absolute top-1/2 left-0 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-frame bg-white md:block" />
-          <span aria-hidden className="absolute top-1/2 right-0 hidden size-2.5 translate-x-1/2 -translate-y-1/2 rounded-full border border-frame bg-white md:block" />
+          <span aria-hidden className="absolute top-1/2 left-0 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-frame bg-white lg:block" />
+          <span aria-hidden className="absolute top-1/2 right-0 hidden size-2.5 translate-x-1/2 -translate-y-1/2 rounded-full border border-frame bg-white lg:block" />
 
           <div className="flex -space-x-3">
             {AVATARS.map((a) => (
@@ -46,7 +47,7 @@ export function StatsStrip({ delay = 0 }: { delay?: number }) {
 
           {STATS.map((stat) => (
             <Fragment key={stat.label}>
-              <span aria-hidden className="hidden h-6 w-px bg-black/15 md:block" />
+              <span aria-hidden className="hidden h-6 w-px bg-black/15 lg:block" />
               <span className="whitespace-nowrap">
                 <span className="font-semibold">{stat.value}</span>{" "}
                 <span className="text-[#1E0D01]/70">{stat.label}</span>

@@ -125,13 +125,14 @@ export function Footer() {
   return (
     <footer className="w-full">
       <SectionDivider />
-      <div className="container mx-auto px-8 py-12 lg:py-14">
+      <div className="container mx-auto px-6 py-12 lg:px-8 lg:py-14">
 
         {/* Main Footer */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.8fr_repeat(4,1fr)] lg:gap-16">
+        {/* Phone: brand row + 2-col links; tablet: brand row + 4 cols; desktop: original 5-col row */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-10 lg:grid-cols-[1.8fr_repeat(4,1fr)] lg:gap-16">
 
           {/* Brand */}
-          <div className="max-w-sm py-4">
+          <div className="col-span-2 max-w-sm py-4 md:col-span-4 lg:col-span-1">
             <Link
               href="/"
               className="inline-flex items-center"
@@ -170,11 +171,11 @@ export function Footer() {
           {/* Footer Sections */}
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h3 className="font-heading font-medium text-2xl text-muted-foreground">
+              <h3 className="font-heading font-medium text-xl text-muted-foreground md:text-2xl">
                 {section.title}
               </h3>
 
-              <ul className="mt-7 space-y-5">
+              <ul className="mt-5 space-y-4 md:mt-7 md:space-y-5">
                 {section.links.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -191,7 +192,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-16 bg-white rounded-xl text-base px-6 py-6 font-medium text-muted-foreground opacity-60 md:px-7">
+        <div className="mt-12 bg-white rounded-xl text-sm px-5 py-5 font-medium text-muted-foreground opacity-60 md:mt-16 md:text-base md:px-7 md:py-6">
           © 2026 Bookingjini. All rights reserved. Registered trademark of
           Bookingjini technologies.
         </div>

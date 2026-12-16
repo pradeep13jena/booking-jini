@@ -40,7 +40,7 @@ export function SectionHeading({
       )}
       <h2
         className={cn(
-          "max-w-3xl text-3xl tracking-tight text-[#1E0D01] md:text-5xl",
+          "max-w-3xl text-3xl tracking-tight text-[#1E0D01] md:text-4xl lg:text-5xl",
           font === "sans" ? "font-sans" : "font-heading",
           weight === "semibold" ? "font-semibold" : "font-medium"
         )}

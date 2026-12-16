@@ -46,7 +46,7 @@ export function ResourcesHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,rgba(255,196,196,0.35),transparent_70%)]"
       />
 
-      <div className="container relative flex flex-col items-center px-6 pt-20 pb-20 text-center md:pt-28 md:pb-24">
+      <div className="container relative flex flex-col items-center px-6 pt-14 pb-14 text-center sm:pt-20 sm:pb-20 md:pt-28 md:pb-24">
         <motion.span
           variants={fadeUpVariants}
           initial={initial}
@@ -57,7 +57,7 @@ export function ResourcesHero() {
           Resources
         </motion.span>
 
-        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-6xl">
+        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl md:text-6xl">
           <motion.span variants={lineVariants} initial={initial} animate="visible" custom={0} className="block">
             Learn how to earn
           </motion.span>
@@ -116,7 +116,7 @@ export function ResourcesHero() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="rounded-full px-3 py-1.5 text-xs font-medium text-[#1E0D01]/80 transition-colors duration-300 hover:bg-white hover:text-primary"
+                className="rounded-full px-3 py-2.5 text-xs font-medium sm:py-1.5 text-[#1E0D01]/80 transition-colors duration-300 hover:bg-white hover:text-primary"
               >
                 {link.label}
               </Link>

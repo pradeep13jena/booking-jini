@@ -23,7 +23,7 @@ function Price({ price }: { price: AddonPrice }) {
 export function Addons() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Add-ons"
           icon={<LuZap className="h-3.5 w-3.5 text-primary" />}
@@ -31,17 +31,17 @@ export function Addons() {
           description="Every add-on plugs straight into your plan, grouped by the way your hotel grows."
         />
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {ADDON_GROUPS.map((group, i) => (
             <Reveal as="li" key={group.name} index={i % 2} className="rounded-3xl bg-white p-2 shadow-[0_4px_24px_rgba(30,13,1,0.05)]">
               <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-[#1E0D01] text-xs font-semibold text-white">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#1E0D01] text-xs font-semibold text-white">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-heading text-2xl font-medium text-[#1E0D01]">{group.name}</h3>
+                  <h3 className="font-heading text-xl font-medium text-[#1E0D01] sm:text-2xl">{group.name}</h3>
                 </div>
-                <span className="rounded-full border border-black/5 bg-[#F7F3EF] px-3 py-1 text-xs text-[#1E0D01]/70">
+                <span className="shrink-0 rounded-full border border-black/5 bg-[#F7F3EF] px-3 py-1 text-xs whitespace-nowrap text-[#1E0D01]/70">
                   {group.items.length} add-ons
                 </span>
               </div>
@@ -50,7 +50,7 @@ export function Addons() {
                 {group.items.map((item) => (
                   <li
                     key={item.name}
-                    className="flex items-center justify-between gap-4 rounded-2xl bg-[#F7F3EF]/70 px-4 py-4 transition-colors duration-300 hover:bg-[#F2EAE2]"
+                    className="flex flex-col items-start justify-between gap-2 rounded-2xl bg-[#F7F3EF]/70 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 transition-colors duration-300 hover:bg-[#F2EAE2]"
                   >
                     <div>
                       <p className="text-base font-medium text-[#1E0D01]">{item.name}</p>

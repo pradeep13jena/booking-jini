@@ -13,7 +13,7 @@ export function Featured({ posts }: { posts: Post[] }) {
 
   return (
     <section id="featured" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         {/* Badge only, no heading in the design; h2 is screen-reader only */}
         <Reveal>
           <span className="inline-flex items-center rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs font-medium text-[#1E0D01]">

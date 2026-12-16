@@ -14,7 +14,7 @@ export const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Section({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={cn("container px-6 py-16 md:py-24", className)}>
+    <section id={id} className={cn("container px-5 py-12 sm:px-6 md:py-16 lg:py-24", className)}>
       {children}
     </section>
   );
@@ -40,7 +40,7 @@ export function SplitHeading({ badge, title, description }: { badge?: string; ti
     <Reveal className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2 lg:gap-14">
       <div>
         {badge && <Badge className="mb-4">{badge}</Badge>}
-        <h2 className="max-w-xl font-heading text-3xl font-medium tracking-tight text-[#1E0D01] md:text-5xl">{title}</h2>
+        <h2 className="max-w-xl font-heading text-3xl font-medium tracking-tight text-[#1E0D01] md:text-4xl lg:text-5xl">{title}</h2>
       </div>
       {description && <p className="max-w-lg text-sm leading-relaxed text-[#1E0D01]/60 md:text-base">{description}</p>}
     </Reveal>
@@ -100,7 +100,7 @@ export function Card({
     <Reveal
       index={index}
       className={cn(
-        "rounded-3xl p-6 md:p-7",
+        "rounded-3xl p-5 sm:p-6 md:p-7",
         dark ? "bg-[#1E0D01] text-white" : "bg-white text-[#1E0D01] shadow-[0_4px_24px_rgba(30,13,1,0.05)]",
         className
       )}
@@ -153,13 +153,13 @@ export type Stat = { value: string; label: string; accent?: boolean };
 // Row of figures split by thin rules ("63% research hotels online | 29% ...")
 export function StatRow({ stats, dark, className }: { stats: Stat[]; dark?: boolean; className?: string }) {
   return (
-    <dl className={cn("grid gap-4", className)} style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
+    <dl className={cn("grid gap-3 sm:gap-4", className)} style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
       {stats.map((stat, i) => (
-        <div key={stat.label} className={cn(i > 0 && "border-l pl-4", dark ? "border-white/15" : "border-black/10")}>
+        <div key={stat.label} className={cn(i > 0 && "border-l pl-3 sm:pl-4", dark ? "border-white/15" : "border-black/10")}>
           <dt className="sr-only">{stat.label}</dt>
           <dd
             className={cn(
-              "font-heading text-2xl font-semibold tracking-tight md:text-3xl",
+              "font-heading text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
               stat.accent ? "text-primary" : dark ? "text-white" : "text-[#1E0D01]"
             )}
           >
@@ -191,12 +191,12 @@ export function PreviewFrame({
   return (
     <div
       className={cn(
-        "rounded-3xl p-5 md:p-6",
+        "rounded-3xl p-4 sm:p-5 md:p-6",
         dark ? "bg-[#1E0D01] text-white" : "bg-white text-[#1E0D01] shadow-[0_20px_60px_rgba(30,13,1,0.08)]",
         className
       )}
     >
-      <div className="mb-4 flex items-center justify-between text-[11px]">
+      <div className="mb-4 flex items-center justify-between gap-3 text-[11px]">
         <span className="flex items-center gap-2 font-medium tracking-[0.14em] text-primary uppercase">
           <span className="size-1.5 animate-pulse rounded-full bg-primary" />
           {label}
@@ -232,14 +232,14 @@ export function PillarIntro({
   reverse?: boolean;
 }) {
   return (
-    <Section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <Section className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-2 lg:gap-16">
       <div className={cn(reverse && "lg:order-2")}>
         <Reveal className="flex items-center gap-3">
           <NumberChip n={index} />
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
         <Reveal index={1}>
-          <h2 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-5xl">
+          <h2 className="mt-5 font-heading text-3xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-4xl md:text-5xl">
             {title}
           </h2>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#1E0D01]/60 md:text-base">{description}</p>
@@ -286,7 +286,7 @@ export function NumberedCards({
           <li key={item.title} className="flex">
             <Card dark={dark} index={i} className="w-full p-5 md:p-6">
               {item.value ? (
-                <p className="font-heading text-4xl font-medium tracking-tight text-primary md:text-5xl">{item.value}</p>
+                <p className="font-heading text-3xl font-medium tracking-tight text-primary sm:text-4xl md:text-5xl">{item.value}</p>
               ) : (
                 numbered && <NumberChip n={i + 1} active={dark} />
               )}
@@ -412,6 +412,6 @@ export function Phone({ title, description, children }: { title: string; descrip
 // Big dark rounded panel (spotlights, the guest-for-life maths, group dashboard)
 export function DarkPanel({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <Reveal className={cn("overflow-hidden rounded-4xl bg-[#1E0D01] p-6 text-white md:p-10", className)}>{children}</Reveal>
+    <Reveal className={cn("overflow-hidden rounded-3xl bg-[#1E0D01] p-5 text-white sm:rounded-4xl sm:p-6 md:p-10", className)}>{children}</Reveal>
   );
 }

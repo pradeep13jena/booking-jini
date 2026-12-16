@@ -10,7 +10,7 @@ export function Mission() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_30%_at_50%_10%,rgba(255,196,196,0.3),transparent_70%)]"
       />
-      <div className="container relative px-6 py-16 md:py-20">
+      <div className="container relative px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Our mission"
           weight="semibold"

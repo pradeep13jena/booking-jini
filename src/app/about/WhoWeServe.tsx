@@ -14,7 +14,7 @@ const SEGMENTS: { icon: IconType; title: string; description: string }[] = [
 export function WhoWeServe() {
   return (
     <section className="w-full">
-      <div className="container grid grid-cols-1 gap-10 px-6 py-16 md:grid-cols-2 md:py-20">
+      <div className="container grid grid-cols-1 gap-8 px-5 py-12 sm:px-6 md:grid-cols-2 md:gap-10 md:py-16 lg:py-20">
         {/* Heading stays in view while the list scrolls past on desktop */}
         <Reveal className="md:sticky md:top-28 md:self-start">
           <h2 className="font-heading text-3xl font-medium tracking-tight text-[#1E0D01] md:text-4xl">

@@ -40,7 +40,7 @@ const STEPS: Step[] = [
 export function HowItWorks() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="How it works"
           font="sans"
@@ -48,19 +48,20 @@ export function HowItWorks() {
           title="Live in 1 days. We do the heavy lifting."
         />
 
+        {/* Card height is fixed only once cards sit side by side */}
         <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, image, title, description, bg }, i) => (
             <Reveal
               as="li"
               key={title}
               index={i}
-              className={`flex h-95.75 flex-col rounded-3xl p-5 ${bg}`}
+              className={`flex min-h-72 flex-col rounded-3xl p-5 md:h-95.75 ${bg}`}
             >
               <span className="flex size-8 items-center justify-center rounded-full border border-primary/20 bg-white text-xs font-medium text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
-              <span className="mx-auto my-10 flex size-14 items-center justify-center rounded-xl bg-white shadow-[0_4px_16px_rgba(249,117,24,0.12)]">
+              <span className="mx-auto my-8 flex size-14 md:my-10 items-center justify-center rounded-xl bg-white shadow-[0_4px_16px_rgba(249,117,24,0.12)]">
                 {image ? (
                   <Image src={image} alt="" aria-hidden className="size-7 object-contain" />
                 ) : (

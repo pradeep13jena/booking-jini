@@ -47,12 +47,12 @@ function RoleCard({ role }: { role: (typeof ROLES)[number] }) {
 
   return (
     <article className="grid grid-cols-1 overflow-hidden rounded-2xl border border-black/5 bg-white p-2 shadow-[0_-8px_30px_rgba(30,13,1,0.05)] md:grid-cols-2">
-      <div className="flex flex-col justify-center p-5 md:p-10">
+      <div className="flex flex-col justify-center p-4 sm:p-5 md:p-8 lg:p-10">
         <span className="flex items-center gap-1.5 text-[11px] font-medium tracking-widest text-primary uppercase">
           <Icon className="h-3.5 w-3.5" />
           {role.role}
         </span>
-        <h3 className="mt-3 max-w-sm font-sans text-2xl font-medium tracking-tight text-[#1E0D01] md:text-3xl">
+        <h3 className="mt-3 max-w-sm font-sans text-xl font-medium tracking-tight text-[#1E0D01] sm:text-2xl lg:text-3xl">
           {role.title}
         </h3>
         <ul className="mt-5 flex flex-col gap-2.5">
@@ -81,7 +81,7 @@ function RoleCard({ role }: { role: (typeof ROLES)[number] }) {
 export function RoleStack() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         {/* Heading pins above the cards while they stack (desktop) */}
         <StickyStack
           className="mt-10 gap-[12vh] md:mt-14"

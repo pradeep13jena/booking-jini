@@ -112,19 +112,20 @@ const OUTCOMES: Outcome[] = [
 export function Outcomes() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="More revenue. Less cost."
           title="What changes when your hotel runs on Bookingjini"
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:items-stretch">
+        {/* Tablet: 2 cols (3 can't fit the 7xl figures), last card spans the row */}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 md:items-stretch lg:grid-cols-3">
           {OUTCOMES.map((o, i) => (
             <Reveal
               key={o.label}
               index={i}
               // Featured card sits slightly taller than its neighbours
-              className={cn(o.featured && "md:-my-2")}
+              className={cn("md:last:col-span-2 lg:last:col-span-1", o.featured && "lg:-my-2")}
             >
               <div
                 className={cn(
@@ -146,7 +147,7 @@ export function Outcomes() {
                   {o.icon}
                 </div>
 
-                <p className="relative mt-10 font-heading text-6xl font-bold tracking-tight md:text-7xl">
+                <p className="relative mt-8 font-heading text-5xl font-bold tracking-tight sm:mt-10 sm:text-6xl md:text-7xl">
                   {o.value}
                 </p>
                 <h3 className="relative mt-4 font-sans text-xl font-semibold">{o.title}</h3>

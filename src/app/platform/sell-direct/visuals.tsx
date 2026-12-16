@@ -25,8 +25,8 @@ export function PricePreview() {
           </div>
         </div>
         <div className="mt-3 flex items-center justify-between gap-3 rounded-full bg-primary px-4 py-3 text-white">
-          <span className="text-sm font-semibold">Pay ₹11,700 with UPI</span>
-          <span className="text-[11px] text-white/80">Booked in 28s</span>
+          <span className="text-xs font-semibold sm:text-sm">Pay ₹11,700 with UPI</span>
+          <span className="shrink-0 text-[11px] text-white/80">Booked in 28s</span>
         </div>
       </div>
       <StatRow stats={PREVIEW_STATS} className="mt-5" />
@@ -62,8 +62,8 @@ export function LookersGrid() {
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-4">
           {stats.map((stat, i) => (
-            <Card key={stat.label} index={i} className="p-5">
-              <p className="font-heading text-4xl font-medium tracking-tight md:text-5xl">{stat.value}</p>
+            <Card key={stat.label} index={i} className="p-4 sm:p-5">
+              <p className="font-heading text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl">{stat.value}</p>
               <p className="mt-2 text-xs text-[#1E0D01]/60 md:text-sm">{stat.label}</p>
             </Card>
           ))}
@@ -131,7 +131,7 @@ export function DealCard() {
 export function CommissionExample() {
   const { example } = WHY_DIRECT;
   return (
-    <Reveal className="mt-12 grid grid-cols-1 items-center gap-8 rounded-4xl bg-[#1E0D01] p-6 text-white md:p-8 lg:grid-cols-2">
+    <Reveal className="mt-10 grid grid-cols-1 items-center gap-6 rounded-3xl bg-[#1E0D01] p-5 text-white sm:mt-12 sm:gap-8 sm:rounded-4xl sm:p-6 md:p-8 lg:grid-cols-2">
       <div>
         <Eyebrow>{example.label}</Eyebrow>
         <p className="mt-3 font-heading text-2xl font-semibold md:text-3xl">{example.title}</p>
@@ -139,7 +139,7 @@ export function CommissionExample() {
       </div>
       <dl className="grid grid-cols-2 gap-3">
         {example.figures.map((figure) => (
-          <div key={figure.label} className={cn("rounded-xl p-4", figure.accent ? "bg-primary" : "bg-white/10")}>
+          <div key={figure.label} className={cn("rounded-xl p-3 sm:p-4", figure.accent ? "bg-primary" : "bg-white/10")}>
             <dt className={cn("text-[11px]", figure.accent ? "text-white/90" : "text-white/60")}>{figure.label}</dt>
             <dd className="mt-1 font-heading text-xl font-semibold md:text-2xl">{figure.value}</dd>
           </div>
@@ -155,7 +155,7 @@ export function ResultCards() {
       {RESULTS.items.map((item, i) => (
         <li key={item.value} className="flex">
           <Card index={i} className="w-full">
-            <p className="font-heading text-4xl font-medium tracking-tight text-primary md:text-5xl">{item.value}</p>
+            <p className="font-heading text-3xl font-medium tracking-tight text-primary sm:text-4xl md:text-5xl">{item.value}</p>
             <p className="mt-3 text-sm leading-relaxed text-[#1E0D01]">{item.label}</p>
             <p className="mt-3 text-xs text-[#1E0D01]/50">{item.caption}</p>
           </Card>

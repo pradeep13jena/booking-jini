@@ -40,7 +40,7 @@ export function PricingHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,rgba(255,196,196,0.35),transparent_70%)]"
       />
 
-      <div className="container relative flex flex-col items-center px-6 pt-20 pb-24 text-center md:pt-28 md:pb-32">
+      <div className="container relative flex flex-col items-center px-5 pt-14 pb-16 text-center sm:px-6 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32">
         <motion.span
           variants={fadeUpVariants}
           initial={initial}
@@ -52,7 +52,7 @@ export function PricingHero() {
           Plans & pricing
         </motion.span>
 
-        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-6xl">
+        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl md:text-6xl">
           <motion.span variants={lineVariants} initial={initial} animate="visible" custom={0} className="block">
             Simple pricing
           </motion.span>
@@ -79,11 +79,11 @@ export function PricingHero() {
           initial={initial}
           animate="visible"
           custom={CONTENT_DELAY + 0.15}
-          className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4"
+          className="mt-8 flex flex-col items-start gap-x-7 gap-y-4 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center"
         >
           {HERO_POINTS.map((point) => (
             <li key={point} className="flex items-center gap-2.5 text-base text-[#1E0D01] md:text-lg">
-              <span className="flex size-9 items-center justify-center rounded-full bg-white shadow-[0_4px_14px_rgba(249,117,24,0.12)]">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_4px_14px_rgba(249,117,24,0.12)]">
                 <LuCircleCheck className="h-4.5 w-4.5 text-primary" />
               </span>
               {point}

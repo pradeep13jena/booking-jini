@@ -24,13 +24,13 @@ export function CompanyMarque() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_40%,rgba(255,196,196,0.3),transparent_70%)]"
       />
 
-      <div className="container relative px-6 pt-6 pb-14">
+      <div className="container relative px-6 pt-6 pb-10 md:pb-14">
         <p className="text-center text-lg font-medium text-[#1E0D01] md:text-xl">
           Works with the tools you already use
         </p>
 
         {/* Edges fade out so logos slide in/out softly */}
-        <div className="group mt-8 overflow-hidden mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <div className="group mt-6 overflow-hidden md:mt-8 mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           {/* Two identical copies; translating -50% loops seamlessly */}
           <ul className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...COMPANIES, ...COMPANIES].map((company, i) => (

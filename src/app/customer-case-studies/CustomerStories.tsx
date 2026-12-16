@@ -15,7 +15,7 @@ export function CustomerStories({ data, showHeading = true }: { data: CaseStudyP
 
   return (
     <section id="stories" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         {showHeading && (
           <SectionHeading
             badge="Customer stories"

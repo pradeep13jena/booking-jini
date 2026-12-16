@@ -7,7 +7,7 @@ import { INCLUDED } from "./data";
 export function Included() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Included with every plan"
           icon={<LuSettings className="h-3.5 w-3.5 text-primary" />}
@@ -30,7 +30,7 @@ export function Included() {
                     {tag}
                   </span>
                 </div>
-                <h3 className="mt-14 font-heading text-xl leading-snug font-medium text-[#1E0D01] md:text-2xl">
+                <h3 className="mt-8 md:mt-14 font-heading text-xl leading-snug font-medium text-[#1E0D01] md:text-2xl">
                   {title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#1E0D01]/70 md:text-base">{description}</p>

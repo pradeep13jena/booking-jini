@@ -81,7 +81,7 @@ function GrowthChart() {
         </svg>
 
         <div className="flex h-full w-[30%] flex-col items-end justify-end">
-          <span className="mb-2 font-heading text-xl font-bold">₹2.4 Cr</span>
+          <span className="mb-2 font-heading text-lg font-bold sm:text-xl">₹2.4 Cr</span>
           <motion.span
             {...grow(0.4)}
             className="block h-[80%] w-full origin-bottom rounded-t-lg bg-linear-to-b from-[#FF8A2A] to-[#E0560B]"
@@ -99,7 +99,7 @@ function GrowthChart() {
 export function CaseStudies() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="Customer results"
           icon={<FaStar className="h-3.5 w-3.5 text-primary" />}
@@ -109,7 +109,7 @@ export function CaseStudies() {
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* Case study */}
           <Reveal>
-            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#1E0D01] p-7 text-white md:p-8">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#1E0D01] p-6 text-white sm:p-7 md:p-8">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full bg-primary/30 blur-3xl"
@@ -118,7 +118,7 @@ export function CaseStudies() {
               <p className="relative text-xs font-semibold tracking-[0.15em] text-primary uppercase">
                 Case study
               </p>
-              <h3 className="relative mt-3 max-w-sm font-sans text-3xl leading-tight font-bold md:text-4xl">
+              <h3 className="relative mt-3 max-w-sm font-sans text-2xl leading-tight font-bold sm:text-3xl md:text-4xl">
                 From ₹40 lakh to ₹2.4 crore in website bookings.
               </h3>
               <p className="relative mt-4 max-w-md text-sm leading-relaxed text-white/70">
@@ -135,7 +135,7 @@ export function CaseStudies() {
                 text="Read how they did it"
                 href="/customer"
                 colorDirection="left"
-                className="relative mt-8 self-start font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.35)]"
+                className="relative mt-8 w-full justify-center py-3 font-semibold sm:w-auto sm:self-start sm:py-2.5 shadow-[0_10px_28px_rgba(249,115,22,0.35)]"
               />
             </div>
           </Reveal>
@@ -144,7 +144,7 @@ export function CaseStudies() {
           <div className="flex flex-col gap-4">
             {TESTIMONIALS.map((t, i) => (
               <Reveal key={t.initials} index={i + 1} className="flex-1">
-                <figure className="relative flex h-full flex-col rounded-3xl bg-white p-6">
+                <figure className="relative flex h-full flex-col rounded-3xl bg-white p-5 sm:p-6">
                   <FaQuoteRight
                     aria-hidden
                     className="absolute top-6 right-6 h-6 w-6 text-black/10"

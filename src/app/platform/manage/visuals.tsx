@@ -14,14 +14,14 @@ const BAR_TONE = {
 export function TapeChartPreview() {
   return (
     <PreviewFrame dark>
-      <div className="rounded-2xl bg-white/5 p-4">
-        <div className="flex items-center justify-between text-xs">
+      <div className="rounded-2xl bg-white/5 p-3 sm:p-4">
+        <div className="flex items-center justify-between gap-3 text-xs">
           <span className="text-white/70">{TAPE_CHART.title}</span>
           <span className="font-medium text-primary">{TAPE_CHART.occupancy}</span>
         </div>
         <ul className="mt-4 space-y-2.5">
           {TAPE_CHART.rows.map((row) => (
-            <li key={row.room} className="flex items-center gap-3">
+            <li key={row.room} className="flex items-center gap-2 sm:gap-3">
               <span className="w-7 shrink-0 text-xs text-white/60">{row.room}</span>
               <span className="relative h-7 flex-1 rounded-md bg-white/5">
                 <span
@@ -55,13 +55,13 @@ const STATUS_TONE: Record<ArrivalStatus, string> = {
 export function ArrivalsBoard() {
   return (
     <div className="rounded-3xl bg-white p-4 text-[#1E0D01] md:p-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold">Today · Wed 10 Dec</p>
         <span className="text-[11px] text-[#1E0D01]/50">Sample data</span>
       </div>
       <ul className="mt-3 divide-y divide-black/5">
         {ARRIVALS.map((guest) => (
-          <li key={guest.name} className="grid grid-cols-[1fr_auto_auto] items-center gap-3 py-2.5">
+          <li key={guest.name} className="grid grid-cols-[1fr_auto_auto] items-center gap-2 py-2.5 sm:gap-3">
             <span className="min-w-0">
               <span className="block truncate text-sm font-medium">{guest.name}</span>
               <span className="block truncate text-[11px] text-[#1E0D01]/50">{guest.detail}</span>
@@ -86,7 +86,7 @@ export function GroupDashboard() {
   const { table } = GROUPS;
   return (
     <div className="rounded-3xl bg-white p-4 text-[#1E0D01] md:p-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold">{table.title}</p>
         <span className="text-[11px] text-[#1E0D01]/50">Sample data</span>
       </div>

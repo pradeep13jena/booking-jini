@@ -8,7 +8,7 @@ import { STORIES } from "./data";
 export function CustomerStories() {
   return (
     <section id="stories" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading badge="Customer stories" title="Learn from hotels like yours" align="left" />
           <Reveal>
@@ -29,7 +29,7 @@ export function CustomerStories() {
                 className="group flex h-full flex-col rounded-3xl bg-white p-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(30,13,1,0.08)]"
               >
                 <div className="flex-1 px-3 pt-4 pb-6">
-                  <p className="font-heading text-5xl font-medium tracking-tight text-[#1E0D01]">
+                  <p className="font-heading text-4xl font-medium sm:text-5xl tracking-tight text-[#1E0D01]">
                     {story.value}
                     <span className="text-primary">{story.accent}</span>
                   </p>

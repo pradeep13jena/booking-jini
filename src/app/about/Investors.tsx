@@ -27,7 +27,7 @@ const INVESTORS: { name: string; logo: StaticImageData; href?: string }[] = [
 export function Investors() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SplitHeading
           icon={LuSmile}
           badge="Key investors"
@@ -43,7 +43,7 @@ export function Investors() {
               <Reveal as="li" key={investor.name} index={i % 4} className={i < 3 ? "md:col-span-4" : "md:col-span-3"}>
                 <Card
                   {...(investor.href && { href: investor.href, target: "_blank", rel: "noopener noreferrer" })}
-                  className="group flex h-full min-h-44 flex-col rounded-3xl bg-white p-5 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(30,13,1,0.08)] md:min-h-56"
+                  className="group flex h-full min-h-40 flex-col rounded-3xl bg-white p-4 sm:min-h-44 sm:p-5 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(30,13,1,0.08)] md:min-h-56"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#1E0D01]/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -52,7 +52,7 @@ export function Investors() {
                     </span>
                   </div>
                   {/* Fixed-height box; object-contain fits wide and square logos alike */}
-                  <span className="flex flex-1 items-center justify-center py-6">
+                  <span className="flex flex-1 items-center justify-center py-4 sm:py-6">
                     <span className="relative h-14 w-full max-w-44 md:h-16">
                       <Image
                         src={investor.logo}
@@ -63,7 +63,7 @@ export function Investors() {
                       />
                     </span>
                   </span>
-                  <span className="flex items-center gap-2 text-sm text-[#1E0D01]/60 transition-colors duration-300 group-hover:text-[#1E0D01]">
+                  <span className="flex items-center gap-2 text-xs text-[#1E0D01]/60 transition-colors sm:text-sm duration-300 group-hover:text-[#1E0D01]">
                     {/* Orange dash slides in on hover */}
                     <span aria-hidden className="h-px w-0 bg-primary transition-all duration-300 group-hover:w-4" />
                     {investor.name}

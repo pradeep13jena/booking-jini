@@ -24,7 +24,7 @@ const PILLARS: { icon: IconType; title: string; description: string }[] = [
 export function MissionVision() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           align="left"
           badge="Mission & Vision"

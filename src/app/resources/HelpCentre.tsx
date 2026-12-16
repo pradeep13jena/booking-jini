@@ -9,7 +9,7 @@ import { Newsletter } from "./Newsletter";
 export function HelpCentre() {
   return (
     <section id="help" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading badge="Already a customer?" title="Help when you need it" />
 
         <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

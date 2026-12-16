@@ -32,7 +32,7 @@ const TEAM: { name: string; role: string; socials: Socials }[] = [
 export function CoreTeam() {
   return (
     <section className="w-full">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Core Team"
           icon={<LuSmile className="h-3.5 w-3.5 text-primary" />}
@@ -40,7 +40,7 @@ export function CoreTeam() {
           description="We're a small, focused crew of builders, designers, and thinkers on a mission to make launching high-converting sites easier for modern creators."
         />
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-10 lg:grid-cols-4">
           {TEAM.map((member, i) => (
             <Reveal as="li" key={member.name} index={i % 4} className="group relative aspect-5/6 overflow-hidden rounded-md">
               <Image

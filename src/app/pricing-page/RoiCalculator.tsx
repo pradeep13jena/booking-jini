@@ -66,9 +66,9 @@ function YearlyFigure({ value }: { value: number }) {
   }, [value, reduceMotion]);
 
   return (
-    <p className="mt-3 font-heading text-7xl font-semibold tracking-tight tabular-nums md:text-8xl" aria-live="polite">
+    <p className="mt-3 font-heading text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl md:text-8xl" aria-live="polite">
       <span ref={numRef}>₹{initial.num}</span>
-      <span ref={unitRef} className="ml-1 text-4xl text-primary md:text-5xl">
+      <span ref={unitRef} className="ml-1 text-3xl text-primary sm:text-4xl md:text-5xl">
         {initial.unit}
       </span>
     </p>
@@ -92,15 +92,15 @@ function Slider({
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="flex items-center gap-3 text-sm font-medium text-[#1E0D01] md:text-base">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-[#F7F3EF] text-xs text-[#1E0D01]/60">
+        <label htmlFor={id} className="flex min-w-0 items-center gap-3 text-sm font-medium text-[#1E0D01] md:text-base">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#F7F3EF] text-xs text-[#1E0D01]/60">
             {String(index + 1).padStart(2, "0")}
           </span>
           {config.label}
         </label>
         <output
           htmlFor={id}
-          className="rounded-full bg-[#FFF1E6] px-3 py-1 text-sm font-semibold text-[#E0560B] tabular-nums md:text-base"
+          className="shrink-0 rounded-full bg-[#FFF1E6] px-3 py-1 text-sm font-semibold text-[#E0560B] tabular-nums md:text-base"
         >
           {formatInput(value, config.format)}
         </output>
@@ -116,7 +116,7 @@ function Slider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         style={{ background: `linear-gradient(to right, #F97518 ${pct}%, #EFE7DF ${pct}%)` }}
-        className="mt-5 h-1.5 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_2px_8px_rgba(249,117,24,0.35)] [&::-webkit-slider-thumb]:transition-transform active:[&::-webkit-slider-thumb]:scale-110"
+        className="mt-5 h-2 w-full cursor-pointer touch-pan-y appearance-none rounded-full md:h-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-moz-range-thumb]:size-6 md:[&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-6 md:[&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_2px_8px_rgba(249,117,24,0.35)] [&::-webkit-slider-thumb]:transition-transform active:[&::-webkit-slider-thumb]:scale-110"
       />
       <div className="mt-2 flex justify-between text-xs text-[#1E0D01]/40">
         <span>{formatBound(config.min, config.format)}</span>
@@ -132,7 +132,7 @@ export function RoiCalculator() {
 
   return (
     <section id="roi" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-5 py-12 sm:px-6 md:py-16 lg:py-20">
         <SectionHeading
           badge="Return on investment"
           icon={<LuZap className="h-3.5 w-3.5 text-primary" />}
@@ -141,7 +141,7 @@ export function RoiCalculator() {
         />
 
         <div className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal className="flex flex-col gap-9 rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(30,13,1,0.05)] md:p-8">
+          <Reveal className="flex flex-col gap-8 rounded-3xl bg-white p-5 sm:p-6 md:gap-9 shadow-[0_4px_24px_rgba(30,13,1,0.05)] md:p-8">
             {ROI_INPUTS.map((config, i) => (
               <Slider
                 key={config.key}
@@ -153,7 +153,7 @@ export function RoiCalculator() {
             ))}
           </Reveal>
 
-          <Reveal index={1} className="relative flex flex-col overflow-hidden rounded-3xl bg-[#1E0D01] p-6 text-white md:p-8">
+          <Reveal index={1} className="relative flex flex-col overflow-hidden rounded-3xl bg-[#1E0D01] p-5 text-white sm:p-6 md:p-8">
             <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary/20 blur-3xl" />
 
             <p className="relative text-sm text-white/70 md:text-base">Commission you could keep every year</p>

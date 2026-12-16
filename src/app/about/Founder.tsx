@@ -57,8 +57,8 @@ function ScrollDot() {
 export function Founder() {
   return (
     <section className="w-full">
-      <div className="container grid grid-cols-1 gap-3 px-6 py-16 md:grid-cols-[1fr_1.4fr] md:py-20">
-        <Reveal className="relative min-h-96 overflow-hidden rounded-3xl bg-[#DCD8D2]">
+      <div className="container grid grid-cols-1 gap-3 px-5 py-12 sm:px-6 md:grid-cols-[1fr_1.4fr] md:py-16 lg:py-20">
+        <Reveal className="relative min-h-96 overflow-hidden rounded-3xl sm:min-h-[28rem] md:min-h-96 bg-[#DCD8D2]">
           <Image
             src={founderPhoto}
             alt="Sibasish Mishra, Founder & CEO of Bookingjini"
@@ -79,7 +79,7 @@ export function Founder() {
           </div>
         </Reveal>
 
-        <Reveal index={1} className="rounded-3xl bg-white p-6 md:p-10">
+        <Reveal index={1} className="rounded-3xl bg-white p-5 sm:p-6 lg:p-10">
           <h2 className="font-heading text-3xl leading-tight font-medium tracking-tight text-[#1E0D01] md:text-4xl">
             A banker who saw hotels losing{" "}
             <span className="text-primary">a third</span> of every booking, and
@@ -104,7 +104,7 @@ export function Founder() {
           </ul>
         </Reveal>
 
-        <Reveal className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl bg-[#1E0D01] p-6 md:col-span-2 md:grid-cols-[3fr_2fr] md:gap-16 md:p-10">
+        <Reveal className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl bg-[#1E0D01] p-5 sm:p-6 md:col-span-2 md:p-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(249,117,24,0.4),transparent_45%)]"
@@ -112,7 +112,7 @@ export function Founder() {
           <blockquote className="relative">
             <RiDoubleQuotesL aria-hidden className="h-8 w-8 text-primary" />
             {/* TODO: replace with the founder's quote */}
-            <p className="mt-4 font-heading text-2xl font-medium text-white md:text-3xl">
+            <p className="mt-4 font-heading text-xl font-medium text-white sm:text-2xl md:text-3xl">
               I have always believed that success is not measured by how far we
               go, but by how many people grow because we dared to begin. For me,
               building something meaningful has always mattered more than

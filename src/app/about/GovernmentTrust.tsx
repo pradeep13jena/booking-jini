@@ -19,7 +19,7 @@ const BOARDS = [
 export function GovernmentTrust() {
   return (
     <section className="w-full">
-      <div className="container grid grid-cols-1 items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-20">
+      <div className="container grid grid-cols-1 items-center gap-8 px-5 py-12 sm:px-6 md:grid-cols-2 md:gap-10 md:py-16 lg:py-20">
         <Reveal>
           <Pill icon={LuLandmark}>Trusted by government</Pill>
           <h2 className="mt-4 font-heading text-3xl leading-tight font-medium tracking-tight text-[#1E0D01] md:text-4xl">
@@ -31,15 +31,15 @@ export function GovernmentTrust() {
           </p>
         </Reveal>
 
-        <Reveal index={1} className="relative overflow-hidden rounded-3xl bg-white p-8 md:p-10">
+        <Reveal index={1} className="relative overflow-hidden rounded-3xl bg-white p-6 sm:p-8 md:p-10">
           {/* Oversized count watermark */}
           <span
             aria-hidden
-            className="pointer-events-none absolute -right-4 -bottom-16 font-heading text-[14rem] leading-none font-medium text-primary/10 select-none md:text-[18rem]"
+            className="pointer-events-none absolute -right-4 -bottom-16 font-heading text-[10rem] leading-none font-medium text-primary/10 select-none sm:text-[14rem] lg:text-[18rem]"
           >
             10
           </span>
-          <ul className="relative flex flex-wrap gap-x-3 gap-y-2 font-heading text-xl font-medium text-[#1E0D01] md:text-2xl">
+          <ul className="relative flex flex-wrap gap-x-3 gap-y-2 font-heading text-lg font-medium text-[#1E0D01] sm:text-xl md:text-2xl">
             {BOARDS.map((board, i) => (
               <li key={board} className="flex items-center gap-3">
                 <span className="cursor-default transition-colors duration-200 hover:text-primary">{board}</span>

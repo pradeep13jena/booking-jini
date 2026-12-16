@@ -11,13 +11,13 @@ const CAREERS_EMAIL = "careers@bookingjini.com";
 export function CareersPress() {
   return (
     <section id="careers" className="w-full scroll-mt-24">
-      <div className="container grid grid-cols-1 gap-4 px-6 py-16 md:py-20">
-        <Reveal className="rounded-3xl border border-black/5 bg-white p-8 md:p-10">
+      <div className="container grid grid-cols-1 gap-4 px-5 py-12 sm:px-6 md:py-16 lg:py-20">
+        <Reveal className="rounded-3xl border border-black/5 bg-white p-6 sm:p-8 md:p-10">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-primary">Careers</span>
             <span className="font-mono text-xs text-[#1E0D01]/40">01</span>
           </div>
-          <h2 className="mt-8 font-sans text-5xl leading-[1.05] font-semibold tracking-tight text-[#1E0D01] md:text-6xl">
+          <h2 className="mt-6 font-sans text-4xl leading-[1.05] font-semibold tracking-tight text-[#1E0D01] sm:mt-8 sm:text-5xl md:text-6xl">
             Help hotels
             <br />
             across <span className="text-primary">India</span> grow.
@@ -29,7 +29,7 @@ export function CareersPress() {
           {/* Opens the visitor's mail app; plain <a> since mailto isn't a Next route */}
           <a
             href={`mailto:${CAREERS_EMAIL}`}
-            className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[#1E0D01] px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-primary"
+            className="group mt-6 flex w-full flex-wrap items-center justify-center gap-2 rounded-full text-center sm:inline-flex sm:w-auto bg-[#1E0D01] px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-primary"
           >
             Write to {CAREERS_EMAIL}
             <LuArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

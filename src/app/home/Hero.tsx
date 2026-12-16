@@ -55,7 +55,7 @@ export function Hero() {
           Zero commission on every direct booking
         </motion.div>
 
-        <h1 className="mt-5 font-heading text-5xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-7xl">
+        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] sm:text-5xl md:text-6xl lg:text-7xl">
           {HEADLINE_LINES.map((line, i) => (
             <motion.span
               key={line}
@@ -86,17 +86,18 @@ export function Hero() {
           initial={initial}
           animate="visible"
           custom={HERO_CONTENT_DELAY + 0.2}
-          className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-7"
+          className="mt-8 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row sm:gap-7"
         >
+          {/* Smaller label below md so the nowrap text fits a 360px screen */}
           <AnimatedButton
             text="Get My Free Revenue Check"
             href="/contact"
             colorDirection="left"
-            className="px-7 py-4 text-lg font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)]"
+            className="w-full justify-center px-6 py-3.5 text-base font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)] sm:w-auto md:px-7 md:py-4 md:text-lg"
           />
           <Link
             href="/pricing-page"
-            className="rounded-full bg-white px-6 py-3.5 text-lg font-semibold text-[#1E0D01] transition-colors duration-300 hover:bg-white/70"
+            className="w-full rounded-full bg-white px-6 py-3.5 text-center text-base font-semibold sm:w-auto md:text-lg text-[#1E0D01] transition-colors duration-300 hover:bg-white/70"
           >
             See what OTAs cost you
           </Link>

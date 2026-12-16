@@ -34,7 +34,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <main className="w-full">
-      <article className="container px-6 pt-14 pb-20 md:pt-20">
+      <article className="container px-6 pt-12 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
         <div className="mx-auto max-w-5xl">
           <Link
             href={caseStudiesPageHref(1)}
@@ -49,9 +49,9 @@ export default async function CaseStudyPage({ params }: Props) {
             <StoryStats stats={story.stats} />
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+          <div className="mt-10 grid grid-cols-1 gap-10 md:mt-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
             <div>
-              <p className="font-heading text-2xl leading-snug font-medium text-[#1E0D01]">{story.summaryHeading}</p>
+              <p className="font-heading text-xl leading-snug sm:text-2xl font-medium text-[#1E0D01]">{story.summaryHeading}</p>
               <p className="mt-4 text-base leading-relaxed text-[#1E0D01]/75 md:text-lg">{story.summary}</p>
               {story.body && <PortableTextBody value={story.body} />}
             </div>

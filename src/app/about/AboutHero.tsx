@@ -13,11 +13,11 @@ export function AboutHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_25%,rgba(255,196,170,0.35),transparent_70%)]"
       />
 
-      <div className="container relative px-6 pt-12 pb-16 md:pt-16 md:pb-20">
+      <div className="container relative px-5 pt-10 pb-12 sm:px-6 sm:pt-12 sm:pb-16 md:pt-16 md:pb-20">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-end md:gap-12">
           <Reveal>
             <span className="text-sm font-medium text-primary">About Bookingjini</span>
-            <h1 className="mt-3 font-heading text-5xl leading-[1.05] font-medium tracking-tight text-[#1E0D01] md:text-6xl">
+            <h1 className="mt-3 font-heading text-4xl leading-[1.05] font-medium tracking-tight text-[#1E0D01] sm:text-5xl lg:text-6xl">
               Built so hotels
               <br />
               keep what they
@@ -32,21 +32,21 @@ export function AboutHero() {
               room rate to fill a room. Today 9,300+ hotels across India and South Asia use our platform to sell direct,
               run operations and grow profit.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <AnimatedButton
                 text="Read our story"
                 href="#our-story"
                 colorDirection="left"
-                className="font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)]"
+                className="w-full justify-center font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)] sm:w-auto"
               />
-              <AnimatedButton text="Book a Demo" href="/contact" className="font-semibold" />
+              <AnimatedButton text="Book a Demo" href="/contact" className="w-full justify-center font-semibold sm:w-auto" />
             </div>
           </Reveal>
         </div>
 
         <Reveal
           index={2}
-          className="group relative mt-10 aspect-3/2 w-full overflow-hidden rounded-2xl md:mt-12 md:aspect-12/5"
+          className="group relative mt-8 aspect-3/2 w-full sm:mt-10 overflow-hidden rounded-2xl md:mt-12 md:aspect-12/5"
         >
           <Image
             src={aboutHero}

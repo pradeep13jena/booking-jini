@@ -17,7 +17,7 @@ const TONES: Record<GuideTone, { tile: string; chip: string; label: string }> = 
 export function GoDeeper() {
   return (
     <section id="guides" className="w-full scroll-mt-24">
-      <div className="container px-6 py-16 md:py-20">
+      <div className="container px-6 py-12 md:py-16 lg:py-20">
         <SectionHeading
           badge="Guides, reports & webinars"
           title="Go deeper"

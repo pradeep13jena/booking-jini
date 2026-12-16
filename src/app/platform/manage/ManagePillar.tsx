@@ -45,7 +45,7 @@ export function ManagePillar() {
       {/* Front-desk spotlight + three team cards */}
       <Section>
         <SectionHeading badge={EVERY_TEAM.badge} title={EVERY_TEAM.title} description={EVERY_TEAM.description} />
-        <DarkPanel className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <DarkPanel className="mt-10 grid grid-cols-1 items-center gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <Eyebrow>{EVERY_TEAM.frontDesk.label}</Eyebrow>
             <h3 className="mt-3 font-heading text-2xl font-semibold md:text-3xl">{EVERY_TEAM.frontDesk.title}</h3>
@@ -89,7 +89,7 @@ export function ManagePillar() {
       {/* PMS app: three phones + four capability cards */}
       <Section>
         <SectionHeading badge={PMS_APP.badge} title={PMS_APP.title} description={PMS_APP.description} />
-        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6">
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           <Reveal index={0}>
             <Phone title={PMS_APP.phones.glance.title} description={PMS_APP.phones.glance.description}>
               <GlanceScreen />
@@ -100,7 +100,7 @@ export function ManagePillar() {
               <BillingScreen />
             </Phone>
           </Reveal>
-          <Reveal index={2}>
+          <Reveal index={2} className="sm:col-span-2 lg:col-span-1">
             <Phone title={PMS_APP.phones.rates.title} description={PMS_APP.phones.rates.description}>
               <RatesScreen />
             </Phone>
@@ -121,14 +121,14 @@ export function ManagePillar() {
 
       {/* Chains and tourism corporations */}
       <Section>
-        <DarkPanel className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <DarkPanel className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <Eyebrow>{GROUPS.label}</Eyebrow>
             <h3 className="mt-3 font-heading text-3xl font-semibold md:text-4xl">{GROUPS.title}</h3>
             <CheckList dark items={GROUPS.points} className="mt-6" />
             <Link
               href={GROUPS.cta.href}
-              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(249,115,22,0.4)]"
+              className="group mt-8 inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(249,115,22,0.4)]"
             >
               {GROUPS.cta.label}
               <LuArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

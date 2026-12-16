@@ -9,7 +9,7 @@ import { buildPayload, sendContactMessage } from "./send";
 const EMPTY: ContactFormValues = { fullName: "", email: "", phone: "", message: "" };
 
 const FIELD =
-  "w-full rounded-lg border border-black/5 bg-[#F7F7F7] px-3.5 py-3 text-sm text-[#1E0D01] transition-colors duration-200 placeholder:text-[#1E0D01]/40 focus:border-primary/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10";
+  "w-full rounded-lg border border-black/5 bg-[#F7F7F7] px-3.5 py-3 text-base text-[#1E0D01] lg:text-sm transition-colors duration-200 placeholder:text-[#1E0D01]/40 focus:border-primary/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10";
 
 export function ContactForm() {
   const baseId = useId();
@@ -36,11 +36,11 @@ export function ContactForm() {
   };
 
   return (
-    <form id="contact-form" onSubmit={onSubmit} className="flex h-full scroll-mt-28 flex-col rounded-2xl bg-white p-6 md:p-7">
+    <form id="contact-form" onSubmit={onSubmit} className="flex h-full scroll-mt-28 flex-col rounded-2xl bg-white p-5 sm:p-6 md:p-7">
       <h2 className="font-heading text-2xl font-medium text-[#1E0D01] md:text-3xl">Send us a message</h2>
       <p className="mt-2 text-sm text-[#1E0D01]/60">Fill out the form to reach out.</p>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
         {FORM_FIELDS.map((field) => {
           const id = `${baseId}-${field.name}`;
           const shared = {

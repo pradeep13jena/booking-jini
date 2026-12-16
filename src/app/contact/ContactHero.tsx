@@ -34,10 +34,10 @@ export function ContactHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_30%,rgba(255,196,196,0.35),transparent_70%)]"
       />
 
-      <div className="container relative px-6 pt-12 pb-16 md:pt-16 md:pb-20">
+      <div className="container relative px-5 pt-10 pb-12 sm:px-6 sm:pt-12 sm:pb-16 md:pt-16 md:pb-20">
         <Reveal className="flex flex-col items-center text-center">
           <Rating />
-          <h1 className="mt-5 font-heading text-4xl leading-tight font-medium tracking-tight text-[#1E0D01] md:text-6xl">
+          <h1 className="mt-5 font-heading text-4xl leading-tight font-medium tracking-tight text-[#1E0D01] sm:text-5xl md:text-6xl">
             Get in touch with BookingJini
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#1E0D01]/60 md:text-base">
@@ -46,8 +46,8 @@ export function ContactHero() {
           </p>
         </Reveal>
 
-        <Reveal index={1} className="mx-auto mt-12 max-w-5xl">
-          <div className="grid grid-cols-1 gap-4 rounded-4xl border border-white bg-white/50 p-3 shadow-[0_4px_24px_rgba(30,13,1,0.05)] backdrop-blur-sm md:grid-cols-[2fr_3fr] md:p-4">
+        <Reveal index={1} className="mx-auto mt-8 max-w-5xl md:mt-12">
+          <div className="grid grid-cols-1 gap-4 rounded-4xl border border-white bg-white/50 p-3 shadow-[0_4px_24px_rgba(30,13,1,0.05)] backdrop-blur-sm md:p-4 lg:grid-cols-[2fr_3fr]">
             <ul className="flex flex-col gap-4">
               {CONTACT_INFO.map(({ icon: Icon, title, lines }, i) => (
                 <Reveal
@@ -55,9 +55,9 @@ export function ContactHero() {
                   key={title}
                   index={i + 2}
                   from="left"
-                  className="group flex gap-4 rounded-2xl border border-black/5 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(249,117,24,0.1)]"
+                  className="group flex gap-3 rounded-2xl border border-black/5 bg-white p-4 sm:gap-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(249,117,24,0.1)]"
                 >
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F5] text-[#1E0D01] transition-colors duration-300 group-hover:bg-primary/10 group-hover:text-primary">
+                  <span className="flex size-10 shrink-0 sm:size-12 items-center justify-center rounded-xl bg-[#F5F5F5] text-[#1E0D01] transition-colors duration-300 group-hover:bg-primary/10 group-hover:text-primary">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
