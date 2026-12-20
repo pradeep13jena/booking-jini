@@ -8,6 +8,8 @@
 /studio/dist
 /studio/.sanity
 /studio/backups
+# WordPress migration dry-run previews
+/studio/migration-output
 /.pnp
 .pnp.*
 .yarn/*

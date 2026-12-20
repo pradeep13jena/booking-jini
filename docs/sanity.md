@@ -2,7 +2,7 @@
 
 How the Bookingjini marketing site (Next.js 16, App Router) uses Sanity: what it is, how it's set up, how to change it safely, and what's left to do. Sanity powers the **blog** and **customer stories**. Everything else on the site is static copy in `data.ts` files.
 
-Last updated 2026-12-12.
+Last updated 2026-12-20. WordPress migration and the writer's guide: [`blog-migration-and-writing.md`](blog-migration-and-writing.md).
 
 **Contents**
 
@@ -135,6 +135,7 @@ Studio commands run inside `studio/`:
 | `npm run seed` | Creates the dummy content documents that don't exist yet. Safe to re-run; keeps Studio edits. |
 | `npm run seed:replace` | Overwrites dummy documents with the versions in code (loses Studio edits to them). |
 | `npm run seed:remove` | Deletes every document whose ID starts with `dummy-`, drafts included. **Can't be undone.** |
+| `npm run migrate:wp -- --slug <slug> --dry-run` | Copies WordPress posts into Sanity. Flags and steps: [`blog-migration-and-writing.md`](blog-migration-and-writing.md). |
 | `npm run backup` | Exports the whole dataset to `studio/backups/production.tar.gz` (overwrites the previous file). |
 
 At the root: `npm run dev`, `npm run build`, `npx tsc --noEmit`, `npx eslint src`.
@@ -490,6 +491,7 @@ All list pages use real URLs with plain links, so search engines can crawl every
 For development and client demos. Code: `studio/seed/dummy-content.ts` (posts, categories, author) and `studio/seed/dummy-case-studies.ts` (stories). Loader: `studio/scripts/seed-dummy-content.ts`.
 
 - **13 posts, 4 categories, 1 author, 8 customer stories.**
+- **2026-12-20: the dummy blog posts, categories and author were deleted** (the dummy "Marketing" category clashed with the real one from WordPress). Only the 8 dummy customer stories are left. **Don't run `npm run seed` / `seed:replace` again**: they would bring back dummy categories whose slugs clash with the real ones.
 - Stories 1–3 (Ramayana, Himalayan Splendour, Holiday Resorts Puri) use the design's card copy; their **full-story text is placeholder**. Stories 4–8 are **fictional hotels**, there only so pagination has pages.
 - **Every dummy ID starts with `dummy-`.** `npm run seed:remove` deletes all of them, including drafts, in one transaction.
 
@@ -587,7 +589,7 @@ Redeploy after every schema change. **Rollback:** check out the previous schema 
 - On-demand revalidation webhook (instant updates instead of the 60 s refresh).
 - TypeGen.
 - Scheduled backups (cron or GitHub Action running `sanity dataset export`).
-- WordPress migration of the existing 95 posts: separate scope/price decision, plus 301 redirects for every old blog URL.
+- WordPress migration: the script is done and 2 of 95 posts are migrated (see [`blog-migration-and-writing.md`](blog-migration-and-writing.md)). Still to do: the other 93, plus 301 redirects from every old `bookingjini.com/<slug>/` URL to `/blog/<slug>`.
 - Newsletter form on `/resources` doesn't send anywhere yet (`subscribe()` in `Newsletter.tsx` is the one place to wire a provider).
 - Placeholder content still on `/resources`: subscriber count `[X,XXX]`, Revenue Series week 1/3/4 titles, guide download links, help-centre links.
 

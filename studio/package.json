@@ -11,6 +11,7 @@
     "seed": "sanity exec scripts/seed-dummy-content.ts --with-user-token",
     "seed:replace": "sanity exec scripts/seed-dummy-content.ts --with-user-token -- --replace",
     "seed:remove": "sanity exec scripts/seed-dummy-content.ts --with-user-token -- --remove",
+    "migrate:wp": "sanity exec scripts/migrate-wordpress.ts --with-user-token --",
     "backup": "sanity dataset export production backups/production.tar.gz --overwrite"
   },
   "engines": {
@@ -24,8 +25,11 @@
     "styled-components": "^6.1.18"
   },
   "devDependencies": {
+    "@portabletext/block-tools": "^6.0.11",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^22.20.7",
     "@types/react": "^19",
+    "jsdom": "^29.1.1",
     "typescript": "^5"
   }
 }
