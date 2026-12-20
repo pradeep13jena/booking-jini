@@ -122,7 +122,7 @@ export const GUIDES: Guide[] = [
     type: "Report",
     title: "India's Top Online Booking Channels — 2025",
     description: "Which OTAs and direct channels drove India's hotel bookings in 2025.",
-    cta: { label: "Read the report", href: "/blog/india-top-online-booking-channels-2025" },
+    cta: { label: "Read the report", href: "/india-top-online-booking-channels-2025" },
   },
   {
     icon: LuBookOpen,
@@ -172,7 +172,7 @@ export const STORIES: Story[] = [
     accent: "%",
     label: "OTA commission spend, without losing bookings",
     source: "Read the story",
-    href: "/blog/cut-ota-commission-by-49-percent",
+    href: "/cut-ota-commission-by-49-percent",
   },
   {
     value: "54",

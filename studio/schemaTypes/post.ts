@@ -1,5 +1,7 @@
 import { defineField, defineType } from "sanity";
 
+import { RESERVED_POST_SLUGS } from "./reservedSlugs";
+
 export const post = defineType({
   name: "post",
   title: "Blog post",
@@ -20,13 +22,13 @@ export const post = defineType({
       name: "slug",
       type: "slug",
       group: "content",
-      description: "The web address: bookingjini.com/blog/<slug>. Don't change it after publishing.",
+      description: "The web address: bookingjini.com/<slug>. Don't change it after publishing.",
       options: { source: "title", maxLength: 96 },
       validation: (rule) =>
         rule.required().custom((slug) =>
-          // These are blog routes: /blog/page/N, /blog/category/<slug>, /blog/search
-          ["page", "category", "search"].includes(slug?.current ?? "")
-            ? `“${slug?.current}” is reserved. Pick another slug.`
+          // Posts share the site root with pages, so page names and redirected paths can't be used
+          RESERVED_POST_SLUGS.includes((slug?.current ?? "").toLowerCase())
+            ? `“${slug?.current}” is already a page on the site. Pick another slug.`
             : true
         ),
     }),

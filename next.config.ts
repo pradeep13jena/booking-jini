@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
+import { wordpressRedirects } from "./src/lib/redirects/wordpress";
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Old WordPress URLs (posts, categories, product pages) → their new pages, so search rankings
+  // and inbound links carry over. Map: src/lib/redirects/wordpress.ts
+  async redirects() {
+    return wordpressRedirects();
+  },
   images: {
     // TEMP: placeholder hosts for the About page — remove once real assets land
     remotePatterns: [

@@ -3,7 +3,8 @@ import type { CaseStudy, Post } from "./types";
 // Helpers safe for both server and client components (posts.ts is server-only)
 
 export function postHref(post: Pick<Post, "slug">) {
-  return `/blog/${post.slug}`;
+  // Posts live at the site root (/<slug>), the same URLs the WordPress site used, so old links keep their rankings
+  return `/${post.slug}`;
 }
 
 export const BLOG_PATH = "/blog";

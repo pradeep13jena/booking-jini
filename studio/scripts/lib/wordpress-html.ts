@@ -99,6 +99,18 @@ export function prepareHtml(html: string, fallbackAlt: string): { html: string; 
     (figure ?? img).remove();
   });
 
+  // WordPress's database lost some characters and stored "?" instead:
+  //   "?4,200" / "?1 crore" → ₹ (a "?" right before a digit)
+  //   " ? " / " ??" on its own → a lost emoji or arrow: removed
+  // A real question mark follows a word with no space, so it is never touched.
+  const walker = document.createTreeWalker(body, 4 /* NodeFilter.SHOW_TEXT */);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    node.textContent = (node.textContent ?? "")
+      .replace(/(^|[\s(])\?(?=\d)/g, "$1₹")
+      .replace(/(^|\s)\?+(?=\s|$)/g, "$1")
+      .replace(/ {2,}/g, " ");
+  }
+
   // Remove blocks left empty (e.g. a <p> that only held an image)
   body.querySelectorAll("p, div, a, span, strong, em").forEach((el) => {
     if (!el.textContent?.trim() && !el.querySelector("img, br")) el.remove();

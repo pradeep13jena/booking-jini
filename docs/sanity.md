@@ -2,7 +2,7 @@
 
 How the Bookingjini marketing site (Next.js 16, App Router) uses Sanity: what it is, how it's set up, how to change it safely, and what's left to do. Sanity powers the **blog** and **customer stories**. Everything else on the site is static copy in `data.ts` files.
 
-Last updated 2026-12-20. WordPress migration and the writer's guide: [`blog-migration-and-writing.md`](blog-migration-and-writing.md).
+Last updated 2026-12-20. WordPress migration and the writer's guide: [`blog-migration-and-writing.md`](blog-migration-and-writing.md). The rest of the codebase: [`project-structure.md`](project-structure.md).
 
 **Contents**
 
@@ -118,7 +118,7 @@ cd studio; npm run dev      # Studio at http://localhost:3333
 npm run dev                 # site at http://localhost:3000
 ```
 
-Open `/resources`, `/blog`, any `/blog/<slug>`, and `/customer-case-studies`.
+Open `/resources`, `/blog`, any post (`/<slug>`), and `/customer-case-studies`.
 
 ---
 
@@ -132,7 +132,7 @@ Studio commands run inside `studio/`:
 | `npm run typecheck` | Type-checks schemas and scripts. |
 | `npm run build` | Builds the Studio (a check; you rarely need it). |
 | `npm run deploy` | Publishes the Studio to `<name>.sanity.studio`. **Needed after every schema change** for the hosted Studio to see it. |
-| `npm run seed` | Creates the dummy content documents that don't exist yet. Safe to re-run; keeps Studio edits. |
+| `npm run seed` | Creates the dummy customer stories that don't exist yet. Safe to re-run; keeps Studio edits. `npm run seed -- --blog` adds dummy blog content, but is refused when the dataset has real blog content. |
 | `npm run seed:replace` | Overwrites dummy documents with the versions in code (loses Studio edits to them). |
 | `npm run seed:remove` | Deletes every document whose ID starts with `dummy-`, drafts included. **Can't be undone.** |
 | `npm run migrate:wp -- --slug <slug> --dry-run` | Copies WordPress posts into Sanity. Flags and steps: [`blog-migration-and-writing.md`](blog-migration-and-writing.md). |
@@ -198,7 +198,7 @@ So a field shows up on the website only when three things line up: **schema** (e
 |---|---|---|
 | `string` | One line of text | `post.title` |
 | `text` | Plain multi-line text | `post.excerpt`, `caseStudy.summary` |
-| `slug` | URL-safe ID generated from another field | `post.slug` → `/blog/<slug>` |
+| `slug` | URL-safe ID generated from another field | `post.slug` → `/<slug>` |
 | `datetime` | Date and time (stored as ISO string) | `publishedAt` |
 | `boolean` | On/off | `post.featured` |
 | `image` | Image upload with crop/hotspot and extra fields | `coverImage` (+ `alt`) |
@@ -250,7 +250,7 @@ Tabs in the Studio: **Content**, **Card & cover**, **SEO**.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `title` | string | ✓ | max 120 |
-| `slug` | slug | ✓ | `/blog/<slug>`, generated from title. `page`, `category`, `search` are blocked (they're routes). Don't change after publishing. |
+| `slug` | slug | ✓ | `/<slug>` (site root, same URLs as the old WordPress site), generated from title. Slugs that are site pages are blocked (`schemaTypes/reservedSlugs.ts`). Don't change after publishing. |
 | `excerpt` | text | ✓ | max 220. Card text and default Google description. |
 | `category` | reference → category | ✓ | |
 | `author` | reference → author | | |
@@ -462,7 +462,7 @@ All list pages use real URLs with plain links, so search engines can crawl every
 | `/blog/page/N` | Later pages |
 | `/blog/category/<slug>` and `/blog/category/<slug>/page/N` | One category (only categories that have posts) |
 | `/blog/search?q=…&page=N` | Search, rendered per request, hidden from Google (`noindex, follow`) |
-| `/blog/<slug>` | Article (`ArticleDetail`), with "Keep reading" posts from the same category |
+| `/<slug>` (route `src/app/[slug]/`) | Article (`ArticleDetail`), with "Keep reading" posts from the same category. At the root so old WordPress URLs keep working; `/blog/<slug>` redirects here |
 
 - `/page/1` redirects (308) to the URL without it. Pages past the end, unknown categories and `02`-style numbers return 404.
 - Search covers the title, excerpt, category name and body text. Every word must match, as a prefix ("commiss" finds "commission"). Best matches come first. Input is capped at 8 words and 80 characters.
@@ -491,7 +491,8 @@ All list pages use real URLs with plain links, so search engines can crawl every
 For development and client demos. Code: `studio/seed/dummy-content.ts` (posts, categories, author) and `studio/seed/dummy-case-studies.ts` (stories). Loader: `studio/scripts/seed-dummy-content.ts`.
 
 - **13 posts, 4 categories, 1 author, 8 customer stories.**
-- **2026-12-20: the dummy blog posts, categories and author were deleted** (the dummy "Marketing" category clashed with the real one from WordPress). Only the 8 dummy customer stories are left. **Don't run `npm run seed` / `seed:replace` again**: they would bring back dummy categories whose slugs clash with the real ones.
+- **2026-12-20: the dummy blog posts, categories and author were deleted** (the dummy "Marketing" category clashed with the real one from WordPress). Only the 8 dummy customer stories are left. `npm run seed` now seeds customer stories only, and dummy blog content (`--blog`) is refused while real blog content exists.
+- `seed:remove` used `path("dummy-**")`, which matched nothing on API version 2026-10-01, so it deleted nothing. It now uses `string::startsWith(_id, "dummy-")`.
 - Stories 1–3 (Ramayana, Himalayan Splendour, Holiday Resorts Puri) use the design's card copy; their **full-story text is placeholder**. Stories 4–8 are **fictional hotels**, there only so pagination has pages.
 - **Every dummy ID starts with `dummy-`.** `npm run seed:remove` deletes all of them, including drafts, in one transaction.
 
@@ -589,7 +590,7 @@ Redeploy after every schema change. **Rollback:** check out the previous schema 
 - On-demand revalidation webhook (instant updates instead of the 60 s refresh).
 - TypeGen.
 - Scheduled backups (cron or GitHub Action running `sanity dataset export`).
-- WordPress migration: the script is done and 2 of 95 posts are migrated (see [`blog-migration-and-writing.md`](blog-migration-and-writing.md)). Still to do: the other 93, plus 301 redirects from every old `bookingjini.com/<slug>/` URL to `/blog/<slug>`.
+- WordPress migration: the script is done and 2 of 95 posts are migrated (see [`blog-migration-and-writing.md`](blog-migration-and-writing.md)). Posts keep their WordPress URLs (`/<slug>`); 301s for old product, category and author URLs are in `next.config.ts`. Still to do: migrate the other posts before the domain switch.
 - Newsletter form on `/resources` doesn't send anywhere yet (`subscribe()` in `Newsletter.tsx` is the one place to wire a provider).
 - Placeholder content still on `/resources`: subscriber count `[X,XXX]`, Revenue Series week 1/3/4 titles, guide download links, help-centre links.
 

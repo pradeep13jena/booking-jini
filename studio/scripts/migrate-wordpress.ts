@@ -15,7 +15,7 @@
 //   --replace       overwrite posts already migrated (default: skip them, so Studio edits are kept)
 //
 // Safe to re-run. Every document it makes has an ID starting with "wp-", so they are easy
-// to find (*[_id match "wp-*" || _id match "drafts.wp-*"]) and to remove.
+// to find (*[string::startsWith(_id, "wp-") || string::startsWith(_id, "drafts.wp-")]) and to remove.
 
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -23,7 +23,12 @@ import path from "node:path";
 import type { SanityClient } from "@sanity/client";
 import { getCliClient } from "sanity/cli";
 
+import { newPathForWordPressPath, WP_HOSTS } from "../../src/lib/redirects/wordpress";
 import { apiVersion } from "../env";
+import { RESERVED_POST_SLUGS } from "../schemaTypes/reservedSlugs";
+import { JSDOM } from "jsdom";
+
+import { POST_FIXES } from "./lib/wordpress-fixes";
 import { htmlToPortableText, htmlToText, prepareHtml, truncate, type BodyBlock } from "./lib/wordpress-html";
 
 const WP_BASE = "https://bookingjini.com";
@@ -115,17 +120,6 @@ async function fetchPostsBySlug(wanted: string[]): Promise<WpPost[]> {
   return posts;
 }
 
-// Slugs of every WordPress post, to know which internal links point at blog posts
-async function fetchAllSlugs(): Promise<Set<string>> {
-  const slugSet = new Set<string>();
-  for (let page = 1, totalPages = 1; page <= totalPages; page++) {
-    const result = await fetchJson<{ slug: string }[]>(`${WP_API}/posts?per_page=100&page=${page}&_fields=slug`);
-    result.data.forEach((post) => slugSet.add(post.slug));
-    totalPages = result.totalPages;
-  }
-  return slugSet;
-}
-
 // ---- Images ----
 
 const assetCache = new Map<string, string>();
@@ -165,13 +159,16 @@ async function uploadImage(url: string): Promise<string | undefined> {
 
 // ---- Links ----
 
-// Old blog links (bookingjini.com/<post-slug>/) become /blog/<post-slug>.
-// Other links are kept as they are; unsupported schemes (javascript:, data:) are dropped.
-function makeHrefRewriter(postSlugs: Set<string>) {
+// Links to the old site become links to the new one, using the same map as the 301 redirects
+// (src/lib/redirects/wordpress.ts): /<post-slug>/ → /<post-slug>, /booking-engine/ → /platform?…
+// Old-site links with no new page are kept as they are and reported (`unmapped`), so they can be fixed.
+// Unsupported schemes (javascript:, data:) are dropped; their text stays.
+function makeHrefRewriter(unmapped: Set<string>) {
   return (href: string): string | null => {
     const trimmed = href.trim();
     if (!trimmed) return null;
-    if (/^(mailto:|tel:|\/|#)/i.test(trimmed)) return trimmed;
+    if (/^(mailto:|tel:|#)/i.test(trimmed)) return trimmed;
+    if (trimmed.startsWith("/")) return newPathForWordPressPath(trimmed.split(/[?#]/)[0]!) ?? trimmed;
     let url: URL;
     try {
       url = new URL(trimmed);
@@ -179,10 +176,11 @@ function makeHrefRewriter(postSlugs: Set<string>) {
       return null;
     }
     if (!["http:", "https:"].includes(url.protocol)) return null;
-    if (url.hostname.replace(/^www\./, "") === new URL(WP_BASE).hostname) {
-      const parts = url.pathname.split("/").filter(Boolean);
-      const last = parts[parts.length - 1];
-      if (last && postSlugs.has(last) && (parts.length === 1 || parts[0] === "blog")) return `/blog/${last}`;
+    if (WP_HOSTS.includes(url.hostname.toLowerCase())) {
+      if (url.pathname === "/" || url.pathname === "") return "/";
+      const mapped = newPathForWordPressPath(url.pathname);
+      if (mapped) return mapped;
+      unmapped.add(trimmed);
     }
     return trimmed;
   };
@@ -244,7 +242,15 @@ type BuildResult = { doc: Record<string, unknown> & { _id: string; _type: string
 
 async function buildPost(post: WpPost, rewriteHref: (href: string) => string | null): Promise<BuildResult> {
   const warnings: string[] = [];
-  const title = htmlToText(post.title.rendered);
+  // Hand fixes for posts that need them (scripts/lib/wordpress-fixes.ts)
+  const fix = POST_FIXES[post.slug];
+  const title = fix?.title ?? htmlToText(post.title.rendered);
+  let content = post.content.rendered;
+  if (fix?.html) {
+    const document = new JSDOM(content).window.document;
+    fix.html(document);
+    content = document.body.innerHTML;
+  }
   if (title.length > TITLE_MAX) warnings.push(`Title is ${title.length} characters (max ${TITLE_MAX}); shorten it in Studio.`);
 
   // Category: first non-flag category. "Featured" sets the featured switch instead.
@@ -264,11 +270,11 @@ async function buildPost(post: WpPost, rewriteHref: (href: string) => string | n
 
   // Body: upload images first, so the converter can point at their asset IDs
   const imageIds = new Map<string, string>();
-  for (const image of prepareHtml(post.content.rendered, title).images) {
+  for (const image of prepareHtml(content, title).images) {
     const id = await uploadImage(image.src);
     if (id) imageIds.set(image.src, id);
   }
-  const { blocks, images, droppedLinks } = htmlToPortableText(post.content.rendered, {
+  const { blocks, images, droppedLinks } = htmlToPortableText(content, {
     fallbackAlt: title,
     rewriteHref,
     assetIdFor: (src) => imageIds.get(src),
@@ -297,7 +303,7 @@ async function buildPost(post: WpPost, rewriteHref: (href: string) => string | n
   // Still no image: the coloured card cover shows `coverLabel` (max 16 characters), not the long title
   const coverLabel = cover?.assetId ? undefined : shortLabel(htmlToText(topic.name));
 
-  const excerpt = truncate(htmlToText(post.excerpt.rendered).replace(/\s*\[(…|&hellip;|\.\.\.)\]\s*$/, ""), EXCERPT_MAX);
+  const excerpt = truncate(fix?.excerpt ?? htmlToText(post.excerpt.rendered).replace(/\s*\[(…|&hellip;|\.\.\.)\]\s*$/, ""), EXCERPT_MAX);
   if (!excerpt) warnings.push("Excerpt is empty; write one in Studio (it's required).");
 
   const seoDescription = htmlToText(post.yoast_head_json?.description ?? "") || undefined;
@@ -340,8 +346,7 @@ async function main() {
   const { projectId, dataset } = client.config();
   console.log(`${DRY_RUN ? "DRY RUN · " : ""}${PUBLISH ? "publish" : "draft"} mode · project ${projectId} · dataset ${dataset}\n`);
 
-  const [posts, postSlugs] = await Promise.all([ALL ? fetchAllPosts() : fetchPostsBySlug(slugs), fetchAllSlugs()]);
-  const rewriteHref = makeHrefRewriter(postSlugs);
+  const posts = ALL ? await fetchAllPosts() : await fetchPostsBySlug(slugs);
   if (DRY_RUN) await mkdir(OUTPUT_DIR, { recursive: true });
 
   const summary = { done: 0, skipped: 0, failed: 0 };
@@ -362,8 +367,16 @@ async function main() {
         { slug: post.slug, id: baseId }
       );
       if (clash) throw new Error(`Slug "${post.slug}" is already used by ${clash}.`);
+      // Posts live at /<slug>, next to the site's pages: a page with the same name would hide the post
+      if (RESERVED_POST_SLUGS.includes(post.slug.toLowerCase())) {
+        throw new Error(`Slug "${post.slug}" is a page on the new site. Rename the post or the page first.`);
+      }
 
-      const { doc, warnings } = await buildPost(post, rewriteHref);
+      const unmapped = new Set<string>();
+      const { doc, warnings } = await buildPost(post, makeHrefRewriter(unmapped));
+      if (unmapped.size) {
+        warnings.push(`Link(s) to old-site pages with no new page (they break when WordPress is switched off): ${[...unmapped].join(", ")}`);
+      }
       warnings.forEach((warning) => console.warn(`  ! ${warning}`));
 
       if (DRY_RUN) {
